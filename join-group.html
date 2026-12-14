@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E3B2C">
+<title>Join a group | Ayuuto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#0E3B2C; --leaf:#1F7A53; --mint:#E3F3E9; --paper:#FBFDFB;
+  --gold:#F2B632; --ink:#10211A; --muted:#51655B; --line:#CFE3D6; --err:#B3261E;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);color:var(--ink);background:var(--forest);line-height:1.5;font-size:15px;
+  display:flex;flex-direction:column;min-height:100dvh;-webkit-text-size-adjust:100%}
+a{color:var(--leaf);font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+.top{padding:calc(12px + env(safe-area-inset-top)) 18px 0;max-width:480px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:var(--head);font-weight:800;font-size:1.1rem;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{width:22px;height:22px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 4px #fff}
+.top .back{color:#CFE6DA;font-weight:500;text-decoration:none;font-size:.9rem}
+.intro{max-width:480px;width:100%;margin:0 auto;padding:14px 18px 50px;color:#fff}
+.intro h1{font-family:var(--head);font-weight:800;font-size:clamp(1.4rem,5.5vw,1.8rem);line-height:1.12;letter-spacing:-.02em}
+.intro p{margin-top:6px;color:#CFE6DA;max-width:26em;font-size:.92rem}
+
+.sheet{flex:1;background:var(--paper);border-radius:22px 22px 0 0;margin-top:-30px}
+.panel{max-width:480px;margin:0 auto;padding:20px 18px calc(28px + env(safe-area-inset-bottom))}
+.step{display:none}
+.step.show{display:block;animation:in .3s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-family:var(--head);font-weight:800;font-size:1.2rem;color:var(--forest);line-height:1.2;word-break:break-word}
+.sub{margin:4px 0 16px;color:var(--muted);font-size:.92rem}
+
+.invite{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.invite .from{font-size:.82rem;color:var(--muted);font-weight:500}
+.invite h2{margin:2px 0 12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--mint);border-radius:12px;padding:10px 12px}
+.stat span{display:block;font-size:.76rem;color:var(--muted);font-weight:500}
+.stat b{display:block;font-size:.98rem;color:var(--forest);font-weight:700}
+.codeline{margin-top:12px;font-size:.84rem;color:var(--muted)}
+.codeline b{font-family:var(--head);letter-spacing:.14em;color:var(--forest)}
+
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px;color:var(--forest)}
+.field{margin-bottom:12px}
+.input{display:flex;align-items:center;background:#fff;border:2px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input:focus-within{border-color:var(--leaf);box-shadow:0 0 0 4px rgba(31,122,83,.15)}
+.input.bad{border-color:var(--err)}
+.input input{flex:1;min-width:0;border:0;outline:0;background:transparent;height:46px;padding:0 12px;font:inherit;font-size:1rem;color:var(--ink);letter-spacing:.15em;text-transform:uppercase}
+.input input::placeholder{color:#93A79C;letter-spacing:normal;text-transform:none}
+.error{margin-top:4px;font-size:.84rem;color:var(--err);font-weight:500}
+
+.btn{width:100%;min-height:48px;border:0;border-radius:999px;background:var(--forest);color:#fff;font:inherit;font-weight:700;font-size:.98rem;cursor:pointer;margin-top:8px;transition:background .15s,transform .1s;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.btn:hover{background:var(--leaf)}
+.btn:active{transform:scale(.985)}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn.alt{background:#fff;color:var(--forest);border:2px solid var(--line)}
+.btn.alt:hover{background:var(--mint)}
+
+.done-wrap{text-align:center;padding-top:8px}
+.big{width:68px;height:68px;margin:0 auto 14px;border-radius:50%;background:var(--leaf);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 7px var(--mint);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.big svg{width:32px;height:32px}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.note{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--mint);color:var(--muted);font-size:.84rem}
+.foot{margin-top:16px;text-align:center;color:var(--muted);font-size:.88rem}
+
+@media(min-width:700px){.sheet{border-radius:22px;margin:-30px auto 40px;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="brand" href="index.html"><i></i>Ayuuto</a>
+  <a class="back" href="dashboard.html">Back</a>
+</div>
+<div class="intro">
+  <h1 id="h1">Join a savings group.</h1>
+  <p id="lead">Join with an invite link or code from your group admin.</p>
+</div>
+
+<main class="sheet">
+  <div class="panel">
+
+    <!-- invite details (shown when the link carries valid group details) -->
+    <section class="step" id="sInvite">
+      <div class="invite">
+        <div class="from">You are invited to join</div>
+        <h2 id="iName"></h2>
+        <div class="stats">
+          <div class="stat"><span>Monthly amount</span><b id="iAmount"></b></div>
+          <div class="stat"><span>Members</span><b id="iMembers"></b></div>
+          <div class="stat"><span>Pot per round</span><b id="iPot"></b></div>
+          <div class="stat"><span>First contribution</span><b id="iStart"></b></div>
+        </div>
+        <p class="codeline">Invite code: <b id="iCode"></b></p>
+      </div>
+
+      <div id="inLogged" hidden>
+        <p class="error" id="joinErr" role="alert"></p>
+        <button class="btn" id="joinBtn" type="button">Join this group</button>
+      </div>
+      <div id="inOut" hidden>
+        <p class="sub" style="margin-bottom:6px">Log in or create an account to join. You will come back here automatically.</p>
+        <a class="btn" href="register.html">Create an account</a>
+        <a class="btn alt" href="login.html">I already have an account</a>
+      </div>
+      <p class="note">Your payments and progress are tracked on this phone for now. Automatic syncing between members comes with the online version.</p>
+    </section>
+
+    <!-- manual code entry (no valid details in the link) -->
+    <section class="step" id="sManual">
+      <h2>Enter your invite code</h2>
+      <p class="sub">Use the 6-character code from your group admin.</p>
+      <div id="manLogged" hidden>
+        <div class="field">
+          <label for="code">Invite code</label>
+          <div class="input" id="codeBox"><input id="code" type="text" maxlength="6" autocomplete="off" placeholder="e.g. K7M2QX" required aria-required="true"></div>
+          <p class="error" id="codeErr" role="alert"></p>
+        </div>
+        <button class="btn" id="manBtn" type="button">Continue</button>
+      </div>
+      <div id="manOut" hidden>
+        <a class="btn" href="register.html">Create an account</a>
+        <a class="btn alt" href="login.html">I already have an account</a>
+      </div>
+    </section>
+
+    <section class="step" id="sDone">
+      <div class="done-wrap">
+        <div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2 id="doneTitle">You joined the group</h2>
+        <p class="sub" id="doneSub">Open your dashboard to see the contribution schedule.</p>
+        <a class="btn" href="dashboard.html">Go to my groups</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+<script>
+(function(){
+  /* No backend yet: the invite link carries the group details, and joining saves the group in this browser. */
+  var STORE="ayuuto_groups", SESSION="ayuuto_session", PENDING="ayuuto_invite";
+  var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var $=function(id){return document.getElementById(id)};
+  function money(n){return "KES "+Number(n).toLocaleString("en-KE")}
+  function fmt(s){var p=s.split("-");return +p[2]+" "+MONTHS[+p[1]-1]+" "+p[0]}
+  function groups(){try{var a=JSON.parse(localStorage.getItem(STORE)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+  function show(id){["sInvite","sManual","sDone"].forEach(function(s){$(s).classList.toggle("show",s===id)});window.scrollTo({top:0})}
+
+  var phone=null;try{phone=localStorage.getItem(SESSION)}catch(e){}
+
+  var q=new URLSearchParams(location.search);
+  var code=(q.get("c")||"").toUpperCase(),
+      name=(q.get("n")||"").trim().replace(/\s+/g," ").slice(0,50),
+      amount=parseInt(q.get("a"),10), members=parseInt(q.get("m"),10), start=q.get("s")||"";
+  var dateOk=/^\d{4}-\d{2}-\d{2}$/.test(start)&&!isNaN(new Date(start).getTime());
+  var valid=/^[A-Z0-9]{6}$/.test(code)&&name.length>=3&&amount>=100&&amount<=1000000&&members>=2&&members<=50&&dateOk;
+
+  if(phone){try{localStorage.removeItem(PENDING)}catch(e){}}
+
+  if(valid){
+    $("h1").textContent="You are invited.";
+    $("lead").textContent="Check the group details, then join.";
+    $("iName").textContent=name;
+    $("iAmount").textContent=money(amount);
+    $("iMembers").textContent=String(members);
+    $("iPot").textContent=money(amount*members);
+    $("iStart").textContent=fmt(start);
+    $("iCode").textContent=code;
+    show("sInvite");
+
+    if(!phone){
+      /* remember the invite so the dashboard can bring the person back after login or sign-up */
+      try{localStorage.setItem(PENDING,location.search.slice(1))}catch(e){}
+      $("inOut").hidden=false;
+    }else{
+      $("inLogged").hidden=false;
+      $("joinBtn").addEventListener("click",function(){
+        var all=groups();
+        if(all.some(function(g){return g.code===code})){
+          $("doneTitle").textContent="You are already in this group";
+          $("doneSub").textContent=name+" is on your dashboard.";
+          show("sDone");return;
+        }
+        all.push({id:Date.now().toString(36),name:name,amount:amount,members:members,start:start,code:code,created:new Date().toISOString(),role:"member"});
+        try{localStorage.setItem(STORE,JSON.stringify(all))}catch(e){
+          $("joinErr").textContent="Could not save. Turn off private browsing and try again.";return;
+        }
+        $("doneTitle").textContent="You joined "+name;
+        show("sDone");
+      });
+    }
+  }else{
+    show("sManual");
+    if(!phone){$("manOut").hidden=false}
+    else{
+      $("manLogged").hidden=false;
+      var i=$("code");
+      i.addEventListener("input",function(){this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,"");$("codeBox").classList.remove("bad");$("codeErr").textContent=""});
+      function go(){
+        var c=i.value.trim();$("codeBox").classList.remove("bad");$("codeErr").textContent="";
+        if(!c){$("codeBox").classList.add("bad");$("codeErr").textContent="Enter the invite code.";i.focus();return}
+        if(c.length!==6){$("codeBox").classList.add("bad");$("codeErr").textContent="The code has 6 characters.";i.focus();return}
+        var g=groups().filter(function(x){return x.code===c})[0];
+        if(g){location.href="dashboard.html"}
+        else{$("codeBox").classList.add("bad");$("codeErr").textContent="No group found for this code on this phone. Ask your admin for the invite link instead.";i.focus()}
+      }
+      i.addEventListener("keydown",function(e){if(e.key==="Enter")go()});
+      $("manBtn").addEventListener("click",go);
+    }
+  }
+})();
+</script>
+</body>
+</html>
