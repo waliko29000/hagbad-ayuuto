@@ -1,169 +1,326 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E3B2C">
-<title>My groups | Ayuuto</title>
+<title>Under Maintenance | Ayuuto</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{
-  --forest:#0E3B2C; --leaf:#1F7A53; --mint:#E3F3E9; --paper:#FBFDFB;
-  --gold:#F2B632; --ink:#10211A; --muted:#51655B; --line:#CFE3D6;
-  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;
-  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+:root {
+    --forest:#0E3B2C;
+    --leaf:#1F7A53;
+    --mint:#E3F3E9;
+    --paper:#FBFDFB;
+    --gold:#F2B632;
+    --ink:#10211A;
+    --muted:#607269;
+    --line:#CFE3D6;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--body);color:var(--ink);background:var(--forest);line-height:1.5;font-size:15px;display:flex;flex-direction:column;min-height:100dvh;-webkit-text-size-adjust:100%}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
-.top,.intro,.panel{max-width:520px;width:100%;margin:0 auto}
-.top{padding:calc(12px + env(safe-area-inset-top)) 18px 0;display:flex;align-items:center;justify-content:space-between}
-.brand{font-family:var(--head);font-weight:800;font-size:1.1rem;color:#fff;display:flex;align-items:center;gap:8px}
-.brand i{width:22px;height:22px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 4px #fff}
-.out{color:#CFE6DA;font-weight:500;font-size:.9rem;background:none;border:0;font-family:inherit;cursor:pointer}
-.intro{padding:14px 18px 62px;color:#fff}
-.intro h1{font-family:var(--head);font-weight:800;font-size:clamp(1.4rem,5.5vw,1.8rem);line-height:1.12;letter-spacing:-.02em}
-.intro p{margin-top:4px;color:#CFE6DA;font-size:.92rem}
 
-.sheet{flex:1;background:var(--paper);border-radius:22px 22px 0 0;margin-top:-30px}
-.panel{padding:0 18px calc(28px + env(safe-area-inset-bottom))}
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
 
-/* summary strip floats over the green header */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:-34px;position:relative}
-.stat{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}
-.stat b{display:block;font-family:var(--head);font-size:1.25rem;color:var(--forest);line-height:1.1}
-.stat span{font-size:.76rem;color:var(--muted)}
+body {
+    min-height:100vh;
+    min-height:100dvh;
+    background:var(--forest);
+    color:var(--ink);
+    font-family:"DM Sans",sans-serif;
+    display:flex;
+    flex-direction:column;
+}
 
-.actions{display:flex;gap:10px;margin:18px 0 6px}
-.btn{flex:1;min-height:46px;border-radius:999px;font-weight:700;font-size:.95rem;display:flex;align-items:center;justify-content:center;font-family:inherit;cursor:pointer;transition:background .15s,transform .1s}
-.btn:active{transform:scale(.985)}
-.btn.primary{background:var(--forest);color:#fff;border:0}
-.btn.primary:hover{background:var(--leaf)}
-.btn.ghost{border:2px solid var(--forest);color:var(--forest);background:none}
-.btn.ghost:hover{background:var(--mint)}
+a {
+    text-decoration:none;
+}
 
-h2{font-family:var(--head);font-size:1.1rem;color:var(--forest);margin:20px 0 10px}
+.top {
+    width:100%;
+    max-width:520px;
+    margin:auto;
+    padding:24px 22px;
+}
 
-/* group cards */
-.card{display:block;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;transition:border-color .15s}
-.card:hover{border-color:var(--leaf)}
-.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.card h3{font-family:var(--head);font-size:1.05rem;color:var(--forest);line-height:1.2}
-.tag{flex:none;font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--mint);color:var(--leaf)}
-.tag.owner{background:var(--gold);color:var(--forest)}
-.meta{margin-top:4px;font-size:.88rem;color:var(--muted)}
-.coins{display:flex;gap:5px;margin:12px 0 8px}
-.coins b{flex:1;height:8px;border-radius:99px;background:var(--line)}
-.coins b.paid{background:var(--leaf)}
-.coins b.now{background:var(--gold)}
-.next{display:flex;justify-content:space-between;font-size:.86rem;color:var(--muted)}
-.next strong{color:var(--forest)}
+.brand {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:white;
+    font-family:"Bricolage Grotesque",sans-serif;
+    font-size:22px;
+    font-weight:800;
+}
 
-/* empty state */
-.empty{text-align:center;padding:30px 10px;border:2px dashed var(--line);border-radius:16px;background:var(--mint)}
-.empty .ring{width:54px;height:54px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 11px var(--forest);margin:0 auto 12px}
-.empty h3{font-family:var(--head);color:var(--forest);font-size:1.1rem}
-.empty p{color:var(--muted);margin:4px 0 0;font-size:.92rem}
-.hide{display:none}
-.fine{margin-top:18px;text-align:center;color:var(--muted);font-size:.8rem}
+.brand-icon {
+    width:25px;
+    height:25px;
+    background:var(--gold);
+    border-radius:50%;
+    box-shadow:inset 0 0 0 5px white;
+}
 
-@media(min-width:700px){.sheet{border-radius:22px;margin:-30px auto 40px;max-width:520px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.sheet {
+    flex:1;
+    width:100%;
+    background:var(--paper);
+    border-radius:26px 26px 0 0;
+    padding:25px 20px 35px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.content {
+    max-width:420px;
+    width:100%;
+    text-align:center;
+    padding:15px 0;
+}
+
+.illustration {
+    width:150px;
+    height:150px;
+    margin:0 auto 25px;
+    background:var(--mint);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+}
+
+.illustration svg {
+    width:90px;
+    height:90px;
+}
+
+.status {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:7px 14px;
+    background:#FFF4D9;
+    color:#795411;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.5px;
+    margin-bottom:17px;
+}
+
+.status-dot {
+    width:8px;
+    height:8px;
+    background:var(--gold);
+    border-radius:50%;
+    animation:pulse 1.5s infinite;
+}
+
+h1 {
+    font-family:"Bricolage Grotesque",sans-serif;
+    font-size:clamp(30px,7vw,39px);
+    line-height:1.12;
+    color:var(--forest);
+    font-weight:800;
+    letter-spacing:-1px;
+}
+
+.description {
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.8;
+    margin:15px auto 25px;
+    max-width:350px;
+}
+
+.notice {
+    background:var(--mint);
+    border:1px solid var(--line);
+    border-radius:17px;
+    padding:18px;
+    text-align:left;
+    display:flex;
+    gap:13px;
+    align-items:flex-start;
+    margin:0 auto 24px;
+}
+
+.notice-icon {
+    width:39px;
+    height:39px;
+    flex:none;
+    border-radius:12px;
+    background:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:19px;
+}
+
+.notice h3 {
+    color:var(--forest);
+    font-size:14px;
+    margin-bottom:5px;
+    font-weight:700;
+}
+
+.notice p {
+    color:var(--muted);
+    font-size:12.5px;
+    line-height:1.7;
+}
+
+.home {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+    min-height:49px;
+    background:var(--forest);
+    color:white;
+    border-radius:30px;
+    font-weight:700;
+    font-size:14px;
+    transition:.2s;
+}
+
+.home:hover {
+    background:var(--leaf);
+}
+
+.home:active {
+    transform:scale(.98);
+}
+
+.footer {
+    margin-top:25px;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.footer strong {
+    color:var(--forest);
+}
+
+@keyframes pulse {
+    0% {box-shadow:0 0 0 0 rgba(242,182,50,.6);}
+    70% {box-shadow:0 0 0 7px rgba(242,182,50,0);}
+    100% {box-shadow:0 0 0 0 rgba(242,182,50,0);}
+}
+
+@media(min-width:700px) {
+    .sheet {
+        max-width:520px;
+        margin:0 auto 35px;
+        border-radius:25px;
+        min-height:650px;
+        box-shadow:0 20px 60px rgba(0,0,0,.2);
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation:none!important;
+        transition:none!important;
+    }
+}
 </style>
 </head>
+
 <body>
 
-<div class="top">
-  <a class="brand" href="index.html"><i></i>Ayuuto</a>
-  <button class="out" id="out" type="button">Log out</button>
-</div>
-<div class="intro">
-  <h1 id="hello">Hello, Amina</h1>
-  <p>Here are your savings circles.</p>
-</div>
+<header class="top">
+    <a href="index.html" class="brand">
+        <span class="brand-icon"></span>
+        Ayuuto
+    </a>
+</header>
 
 <main class="sheet">
-  <div class="panel">
 
-    <div class="stats">
-      <div class="stat"><b id="nGroups">0</b><span>Groups</span></div>
-      <div class="stat"><b id="nPaid">0</b><span>Paid this month</span></div>
-      <div class="stat"><b id="nDue">0</b><span>Still to pay</span></div>
-    </div>
+    <section class="content">
 
-    <div class="actions">
-      <a class="btn primary" href="create-group.html">Create a group</a>
-      <a class="btn ghost" href="join.html">Join with a link</a>
-    </div>
+        <div class="illustration">
+            <svg viewBox="0 0 100 100" fill="none"
+                 xmlns="http://www.w3.org/2000/svg">
 
-    <h2>My groups</h2>
-    <div id="list"></div>
+                <rect x="24" y="28" width="52" height="49"
+                      rx="9" fill="#0E3B2C"/>
 
-    <div class="empty hide" id="empty">
-      <div class="ring"></div>
-      <h3>No groups yet</h3>
-      <p>Create your first circle, or ask a group owner for their invite link.</p>
-    </div>
+                <rect x="31" y="35" width="38" height="35"
+                      rx="5" fill="#E3F3E9"/>
 
-    <p class="fine">Ayuuto tracks contributions. It does not hold your money.</p>
-  </div>
+                <path d="M42 19V34M58 19V34"
+                      stroke="#F2B632" stroke-width="6"
+                      stroke-linecap="round"/>
+
+                <path d="M39 52L47 60L62 44"
+                      stroke="#1F7A53" stroke-width="5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+                <path d="M16 79L84 79"
+                      stroke="#F2B632" stroke-width="4"
+                      stroke-linecap="round"/>
+
+                <circle cx="79" cy="22" r="8" fill="#F2B632"/>
+                <path d="M79 18V23M79 27V27.5"
+                      stroke="#0E3B2C" stroke-width="2.5"
+                      stroke-linecap="round"/>
+
+            </svg>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            CURRENTLY UNDER MAINTENANCE
+        </div>
+
+        <h1>We're making<br>things better.</h1>
+
+        <p class="description">
+            We're currently updating the My Groups section
+            to bring you a better, smoother and more reliable
+            Ayuuto experience.
+        </p>
+
+        <div class="notice">
+
+            <div class="notice-icon">📩</div>
+
+            <div>
+                <h3>We'll keep you informed</h3>
+                <p>
+                    As soon as this section is ready and new
+                    features are introduced, we'll notify you
+                    through SMS. Thank you for your patience.
+                </p>
+            </div>
+
+        </div>
+
+        <a href="index.html" class="home">
+            Return to Home
+        </a>
+
+        <p class="footer">
+            Thank you for being part of <strong>Ayuuto.</strong>
+            <br>
+            Together, we grow.
+        </p>
+
+    </section>
+
 </main>
 
-<script>
-(function(){
-  /* DEMO = true shows sample groups so you can see the design.
-     When the backend is ready, set DEMO = false and load from the API. */
-  var DEMO = true, API = "/api/groups";
-  var USER = "Amina";
-
-  var demoGroups = [
-    {id:1, name:"Family ayuuto", role:"owner",  amount:2000, members:8, month:3, paid:6, status:"paid",
-     recipient:"Hassan", date:"1 Jan"},
-    {id:2, name:"Market friends", role:"member", amount:1000, members:6, month:2, paid:3, status:"due",
-     recipient:"Ilhan", date:"5 Jan"}
-  ];
-
-  function fmt(n){ return "KES " + n.toLocaleString("en-KE"); }
-  function esc(s){ var d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
-
-  function render(groups){
-    var list = document.getElementById("list");
-    list.innerHTML = "";
-    document.getElementById("empty").classList.toggle("hide", groups.length>0);
-    document.getElementById("nGroups").textContent = groups.length;
-    document.getElementById("nPaid").textContent = groups.filter(function(g){return g.status==="paid"}).length;
-    document.getElementById("nDue").textContent = groups.filter(function(g){return g.status==="due"}).length;
-
-    groups.forEach(function(g){
-      var bars = "";
-      for(var i=1;i<=g.members;i++){
-        bars += '<b class="' + (i<=g.paid ? "paid" : (i===g.paid+1 ? "now" : "")) + '"></b>';
-      }
-      var a = document.createElement("a");
-      a.className = "card"; a.href = "group.html?id=" + g.id;
-      a.innerHTML =
-        '<div class="card-top"><div><h3>'+esc(g.name)+'</h3>' +
-        '<p class="meta">'+fmt(g.amount)+' a month, '+g.members+' members</p></div>' +
-        '<span class="tag'+(g.role==="owner"?" owner":"")+'">'+(g.role==="owner"?"Owner":"Member")+'</span></div>' +
-        '<div class="coins" aria-hidden="true">'+bars+'</div>' +
-        '<div class="next"><span>'+g.paid+' of '+g.members+' paid</span>' +
-        '<span>Pot goes to <strong>'+esc(g.recipient)+'</strong> on '+esc(g.date)+'</span></div>';
-      list.appendChild(a);
-    });
-  }
-
-  document.getElementById("hello").textContent = "Hello, " + USER;
-
-  if(DEMO){ render(demoGroups); }
-  else {
-    fetch(API).then(function(r){return r.json()}).then(function(j){render(j.groups||[])}).catch(function(){render([])});
-  }
-
-  document.getElementById("out").addEventListener("click",function(){ window.location.href="login.html"; });
-})();
-</script>
 </body>
 </html>
