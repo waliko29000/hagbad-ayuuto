@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E3B2C">
+<title>Create a group | Ayuuto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#0E3B2C; --leaf:#1F7A53; --mint:#E3F3E9; --paper:#FBFDFB;
+  --gold:#F2B632; --ink:#10211A; --muted:#51655B; --line:#CFE3D6; --err:#B3261E;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);color:var(--ink);background:var(--forest);line-height:1.5;font-size:15px;
+  display:flex;flex-direction:column;min-height:100dvh;-webkit-text-size-adjust:100%}
+a{color:var(--leaf);font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+.top{padding:calc(12px + env(safe-area-inset-top)) 18px 0;max-width:480px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:var(--head);font-weight:800;font-size:1.1rem;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{width:22px;height:22px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 4px #fff}
+.top .back{color:#CFE6DA;font-weight:500;text-decoration:none;font-size:.9rem}
+.intro{max-width:480px;width:100%;margin:0 auto;padding:14px 18px 50px;color:#fff}
+.intro h1{font-family:var(--head);font-weight:800;font-size:clamp(1.4rem,5.5vw,1.8rem);line-height:1.12;letter-spacing:-.02em}
+.intro p{margin-top:6px;color:#CFE6DA;max-width:26em;font-size:.92rem}
+
+.sheet{flex:1;background:var(--paper);border-radius:22px 22px 0 0;margin-top:-30px}
+.panel{max-width:480px;margin:0 auto;padding:20px 18px calc(28px + env(safe-area-inset-bottom))}
+
+.step{display:none}
+.step.show{display:block;animation:in .3s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-family:var(--head);font-weight:800;font-size:1.2rem;color:var(--forest);line-height:1.2}
+.sub{margin:4px 0 16px;color:var(--muted);font-size:.92rem}
+
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px;color:var(--forest)}
+label .req{color:var(--err);margin-left:2px}
+.field{margin-bottom:12px}
+.input{display:flex;align-items:center;background:#fff;border:2px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input:focus-within{border-color:var(--leaf);box-shadow:0 0 0 4px rgba(31,122,83,.15)}
+.input.bad{border-color:var(--err)}
+.input .pre{padding:0 12px;height:46px;display:flex;align-items:center;background:var(--mint);font-weight:700;color:var(--forest);border-right:2px solid var(--line)}
+.input input{flex:1;min-width:0;border:0;outline:0;background:transparent;height:46px;padding:0 12px;font:inherit;font-size:1rem;color:var(--ink)}
+.input input::placeholder{color:#93A79C}
+.hint{margin-top:5px;font-size:.8rem;color:var(--muted)}
+.error{margin-top:4px;font-size:.84rem;color:var(--err);font-weight:500}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:380px){.row{grid-template-columns:1fr}}
+
+.preview{background:var(--mint);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:4px 0 14px;font-size:.9rem;color:var(--muted)}
+.preview strong{display:block;font-family:var(--head);font-size:1.35rem;color:var(--forest);margin-top:2px}
+
+.btn{width:100%;min-height:48px;border:0;border-radius:999px;background:var(--forest);color:#fff;font:inherit;font-weight:700;font-size:.98rem;cursor:pointer;margin-top:8px;transition:background .15s,transform .1s;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.btn:hover{background:var(--leaf)}
+.btn:active{transform:scale(.985)}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn.alt{background:#fff;color:var(--forest);border:2px solid var(--line)}
+.btn.alt:hover{background:var(--mint)}
+
+.done-wrap{text-align:center;padding-top:8px}
+.big{width:68px;height:68px;margin:0 auto 14px;border-radius:50%;background:var(--leaf);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 7px var(--mint);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.big svg{width:32px;height:32px}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.done-wrap .sub{margin-bottom:16px}
+.code{margin:0 auto 6px;display:inline-block;padding:12px 22px;border:2px dashed var(--leaf);border-radius:14px;background:var(--mint);
+  font-family:var(--head);font-weight:800;font-size:1.7rem;letter-spacing:.18em;color:var(--forest)}
+.foot{margin-top:16px;text-align:center;color:var(--muted);font-size:.88rem}
+
+@media(min-width:700px){.sheet{border-radius:22px;margin:-30px auto 40px;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="brand" href="index.html"><i></i>Ayuuto</a>
+  <a class="back" href="index.html">Back</a>
+</div>
+<div class="intro">
+  <h1>Create your savings group.</h1>
+  <p>Set the monthly amount and invite your members. It takes about a minute.</p>
+</div>
+
+<main class="sheet">
+  <div class="panel">
+    <section class="step show" id="s1">
+      <h2>Group details</h2>
+      <p class="sub">All fields are required.</p>
+
+      <div class="field">
+        <label for="gname">Group name<span class="req" aria-hidden="true">*</span></label>
+        <div class="input" id="gnameBox"><input id="gname" type="text" placeholder="e.g. Garissa Women Savers" maxlength="50" autocomplete="off" required aria-required="true"></div>
+        <p class="error" id="gnameErr" role="alert"></p>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="amount">Monthly amount<span class="req" aria-hidden="true">*</span></label>
+          <div class="input" id="amountBox">
+            <span class="pre">KES</span>
+            <input id="amount" type="text" inputmode="numeric" placeholder="1,000" maxlength="9" autocomplete="off" required aria-required="true">
+          </div>
+          <p class="error" id="amountErr" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="members">Members<span class="req" aria-hidden="true">*</span></label>
+          <div class="input" id="membersBox"><input id="members" type="text" inputmode="numeric" placeholder="10" maxlength="2" autocomplete="off" required aria-required="true"></div>
+          <p class="error" id="membersErr" role="alert"></p>
+        </div>
+      </div>
+      <p class="hint" style="margin:-6px 0 12px">Members: 2 to 50, including you.</p>
+
+      <div class="field">
+        <label for="start">First contribution date<span class="req" aria-hidden="true">*</span></label>
+        <div class="input" id="startBox"><input id="start" type="date" required aria-required="true"></div>
+        <p class="error" id="startErr" role="alert"></p>
+      </div>
+
+      <div class="preview" id="preview" hidden>
+        Each month one member receives
+        <strong id="pot">KES 0</strong>
+        <span id="potNote"></span>
+      </div>
+
+      <button class="btn" id="go" type="button">Create group</button>
+    </section>
+
+    <section class="step" id="s2">
+      <div class="done-wrap">
+        <div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2 id="doneTitle">Group created</h2>
+        <p class="sub">Share this invite code with your members so they can join.</p>
+        <div class="code" id="code" aria-label="Invite code"></div>
+        <button class="btn alt" id="copy" type="button">Copy invite code</button>
+        <a class="btn" href="dashboard.html">Go to my groups</a>
+        <button class="btn alt" id="again" type="button">Create another group</button>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+(function(){
+  /* No backend yet: groups are saved in this browser only (localStorage).
+     When PHP/MySQL is ready, replace save() with a POST to your API. */
+  var STORE = "ayuuto_groups";
+  var $ = function(id){return document.getElementById(id)};
+
+  function getGroups(){try{return JSON.parse(localStorage.getItem(STORE)||"[]")}catch(e){return []}}
+  function saveGroups(a){try{localStorage.setItem(STORE,JSON.stringify(a));return true}catch(e){return false}}
+  function digits(v){return v.replace(/\D/g,"")}
+  function money(n){return "KES "+Number(n).toLocaleString("en-KE")}
+  function norm(s){return s.trim().replace(/\s+/g," ").toLowerCase()}
+  function makeCode(existing){
+    var chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",c;
+    do{c="";for(var i=0;i<6;i++)c+=chars.charAt(Math.floor(Math.random()*chars.length))}
+    while(existing.indexOf(c)>-1);
+    return c;
+  }
+  function todayStr(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+
+  $("start").min = todayStr();
+
+  function clearErr(box,err){$(box).classList.remove("bad");$(err).textContent=""}
+  function setErr(box,err,msg){$(box).classList.add("bad");$(err).textContent=msg}
+
+  function updatePreview(){
+    var a=parseInt(digits($("amount").value),10), m=parseInt(digits($("members").value),10);
+    if(a>0 && m>=2 && m<=50){
+      $("pot").textContent=money(a*m);
+      $("potNote").textContent="("+m+" members x "+money(a)+"), over "+m+" months.";
+      $("preview").hidden=false;
+    }else{$("preview").hidden=true}
+  }
+
+  $("gname").addEventListener("input",function(){clearErr("gnameBox","gnameErr")});
+  $("amount").addEventListener("input",function(){
+    var d=digits(this.value).replace(/^0+/,"");
+    this.value=d?Number(d).toLocaleString("en-KE"):"";
+    clearErr("amountBox","amountErr");updatePreview();
+  });
+  $("members").addEventListener("input",function(){
+    this.value=digits(this.value).slice(0,2);
+    clearErr("membersBox","membersErr");updatePreview();
+  });
+  $("start").addEventListener("input",function(){clearErr("startBox","startErr")});
+  ["gname","amount","members","start"].forEach(function(id){$(id).addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()})});
+
+  $("go").addEventListener("click",function(){
+    var name=$("gname").value.trim().replace(/\s+/g," "),
+        amount=parseInt(digits($("amount").value),10),
+        members=parseInt(digits($("members").value),10),
+        start=$("start").value, ok=true,
+        groups=getGroups();
+
+    ["gname","amount","members","start"].forEach(function(k){clearErr(k+"Box",k+"Err")});
+
+    if(!name){setErr("gnameBox","gnameErr","Group name is required.");ok=false}
+    else if(name.length<3){setErr("gnameBox","gnameErr","Use at least 3 characters.");ok=false}
+    else if(groups.some(function(g){return norm(g.name)===norm(name)})){setErr("gnameBox","gnameErr","You already have a group with this name. Choose another.");ok=false}
+
+    if(!amount){setErr("amountBox","amountErr","Monthly amount is required.");ok=false}
+    else if(amount<100){setErr("amountBox","amountErr","Minimum is KES 100.");ok=false}
+    else if(amount>1000000){setErr("amountBox","amountErr","Maximum is KES 1,000,000.");ok=false}
+
+    if(!members){setErr("membersBox","membersErr","Required.");ok=false}
+    else if(members<2||members>50){setErr("membersBox","membersErr","Enter 2 to 50.");ok=false}
+
+    if(!start){setErr("startBox","startErr","Pick the first contribution date.");ok=false}
+    else if(start<todayStr()){setErr("startBox","startErr","The date cannot be in the past.");ok=false}
+
+    if(!ok){var f=document.querySelector(".input.bad input");if(f)f.focus();return}
+
+    var code=makeCode(groups.map(function(g){return g.code}));
+    groups.push({id:Date.now().toString(36),name:name,amount:amount,members:members,start:start,code:code,created:new Date().toISOString()});
+
+    var btn=this;
+    if(!saveGroups(groups)){setErr("gnameBox","gnameErr","Could not save. Turn off private browsing and try again.");return}
+    btn.disabled=true;
+    $("doneTitle").textContent=name+" is ready";
+    $("code").textContent=code;
+    $("s1").classList.remove("show");$("s2").classList.add("show");
+    window.scrollTo({top:0,behavior:"smooth"});
+    btn.disabled=false;
+  });
+
+  $("copy").addEventListener("click",function(){
+    var b=this,c=$("code").textContent;
+    function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy invite code"},1800)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(ok).catch(function(){})}
+    else{try{var t=document.createElement("textarea");t.value=c;document.body.appendChild(t);t.select();document.execCommand("copy");document.body.removeChild(t);ok()}catch(e){}}
+  });
+
+  $("again").addEventListener("click",function(){
+    ["gname","amount","members","start"].forEach(function(id){$(id).value=""});
+    $("preview").hidden=true;
+    $("s2").classList.remove("show");$("s1").classList.add("show");
+    window.scrollTo({top:0,behavior:"smooth"});
+    $("gname").focus();
+  });
+})();
+</script>
+</body>
+</html>
