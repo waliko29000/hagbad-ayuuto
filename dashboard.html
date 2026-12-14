@@ -1,326 +1,200 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E3B2C">
-<title>Under Maintenance | Ayuuto</title>
-
+<title>My groups | Ayuuto</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root {
-    --forest:#0E3B2C;
-    --leaf:#1F7A53;
-    --mint:#E3F3E9;
-    --paper:#FBFDFB;
-    --gold:#F2B632;
-    --ink:#10211A;
-    --muted:#607269;
-    --line:#CFE3D6;
+:root{
+  --forest:#0E3B2C; --leaf:#1F7A53; --mint:#E3F3E9; --paper:#FBFDFB;
+  --gold:#F2B632; --ink:#10211A; --muted:#51655B; --line:#CFE3D6; --err:#B3261E;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);color:var(--ink);background:var(--forest);line-height:1.5;font-size:15px;
+  display:flex;flex-direction:column;min-height:100dvh;-webkit-text-size-adjust:100%}
+a{color:var(--leaf);font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
 
-* {
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
+.top{padding:calc(12px + env(safe-area-inset-top)) 18px 0;max-width:520px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:var(--head);font-weight:800;font-size:1.1rem;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{width:22px;height:22px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 4px #fff}
+.top .out{color:#CFE6DA;font-weight:500;text-decoration:none;font-size:.9rem}
+.intro{max-width:520px;width:100%;margin:0 auto;padding:14px 18px 50px;color:#fff}
+.intro h1{font-family:var(--head);font-weight:800;font-size:clamp(1.4rem,5.5vw,1.8rem);line-height:1.12;letter-spacing:-.02em}
+.intro p{margin-top:6px;color:#CFE6DA;max-width:26em;font-size:.92rem}
 
-body {
-    min-height:100vh;
-    min-height:100dvh;
-    background:var(--forest);
-    color:var(--ink);
-    font-family:"DM Sans",sans-serif;
-    display:flex;
-    flex-direction:column;
-}
+.sheet{flex:1;background:var(--paper);border-radius:22px 22px 0 0;margin-top:-30px}
+.panel{max-width:520px;margin:0 auto;padding:20px 18px calc(28px + env(safe-area-inset-bottom))}
 
-a {
-    text-decoration:none;
-}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+h2{font-family:var(--head);font-weight:800;font-size:1.2rem;color:var(--forest);line-height:1.2}
+.count{color:var(--muted);font-size:.85rem;font-weight:500}
 
-.top {
-    width:100%;
-    max-width:520px;
-    margin:auto;
-    padding:24px 22px;
-}
+.btn{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--forest);color:#fff;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;
+  transition:background .15s,transform .1s;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--leaf)}
+.btn:active{transform:scale(.985)}
+.btn.alt{background:#fff;color:var(--forest);border:2px solid var(--line)}
+.btn.alt:hover{background:var(--mint)}
+.btn.sm{min-height:38px;padding:0 14px;font-size:.84rem}
+.btn.danger{background:var(--err)}
+.btn.danger:hover{background:#8f1d17}
 
-.brand {
-    display:flex;
-    align-items:center;
-    gap:10px;
-    color:white;
-    font-family:"Bricolage Grotesque",sans-serif;
-    font-size:22px;
-    font-weight:800;
-}
+.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;animation:in .3s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card h3{font-family:var(--head);font-weight:800;font-size:1.1rem;color:var(--forest);line-height:1.2;word-break:break-word}
+.tag{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:var(--mint);color:var(--forest);font-size:.76rem;font-weight:700}
+.tag.done{background:#FFF4D9;color:#795411}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.stat{background:var(--mint);border-radius:12px;padding:10px 12px}
+.stat span{display:block;font-size:.76rem;color:var(--muted);font-weight:500}
+.stat b{display:block;font-size:.98rem;color:var(--forest);font-weight:700}
+.next{font-size:.88rem;color:var(--muted);margin-bottom:12px}
+.next b{color:var(--forest)}
+.code-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:12px;flex-wrap:wrap}
+.code-row small{display:block;font-size:.76rem;color:var(--muted)}
+.code-row .c{font-family:var(--head);font-weight:800;letter-spacing:.14em;color:var(--forest);font-size:1.05rem}
+.actions{display:flex;gap:8px;align-items:center}
+.confirm{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#FDECEA;font-size:.88rem;color:#7a1a14}
+.confirm.show{display:block}
+.confirm .actions{margin-top:10px}
 
-.brand-icon {
-    width:25px;
-    height:25px;
-    background:var(--gold);
-    border-radius:50%;
-    box-shadow:inset 0 0 0 5px white;
-}
+.empty{text-align:center;padding:30px 6px}
+.empty .ico{width:86px;height:86px;margin:0 auto 16px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center}
+.empty .ico svg{width:44px;height:44px}
+.empty p{color:var(--muted);margin:6px auto 20px;max-width:24em;font-size:.92rem}
 
-.sheet {
-    flex:1;
-    width:100%;
-    background:var(--paper);
-    border-radius:26px 26px 0 0;
-    padding:25px 20px 35px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-}
+.foot{margin-top:10px;text-align:center;color:var(--muted);font-size:.82rem}
 
-.content {
-    max-width:420px;
-    width:100%;
-    text-align:center;
-    padding:15px 0;
-}
-
-.illustration {
-    width:150px;
-    height:150px;
-    margin:0 auto 25px;
-    background:var(--mint);
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    position:relative;
-}
-
-.illustration svg {
-    width:90px;
-    height:90px;
-}
-
-.status {
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    padding:7px 14px;
-    background:#FFF4D9;
-    color:#795411;
-    border-radius:30px;
-    font-size:12px;
-    font-weight:700;
-    letter-spacing:.5px;
-    margin-bottom:17px;
-}
-
-.status-dot {
-    width:8px;
-    height:8px;
-    background:var(--gold);
-    border-radius:50%;
-    animation:pulse 1.5s infinite;
-}
-
-h1 {
-    font-family:"Bricolage Grotesque",sans-serif;
-    font-size:clamp(30px,7vw,39px);
-    line-height:1.12;
-    color:var(--forest);
-    font-weight:800;
-    letter-spacing:-1px;
-}
-
-.description {
-    color:var(--muted);
-    font-size:15px;
-    line-height:1.8;
-    margin:15px auto 25px;
-    max-width:350px;
-}
-
-.notice {
-    background:var(--mint);
-    border:1px solid var(--line);
-    border-radius:17px;
-    padding:18px;
-    text-align:left;
-    display:flex;
-    gap:13px;
-    align-items:flex-start;
-    margin:0 auto 24px;
-}
-
-.notice-icon {
-    width:39px;
-    height:39px;
-    flex:none;
-    border-radius:12px;
-    background:white;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:19px;
-}
-
-.notice h3 {
-    color:var(--forest);
-    font-size:14px;
-    margin-bottom:5px;
-    font-weight:700;
-}
-
-.notice p {
-    color:var(--muted);
-    font-size:12.5px;
-    line-height:1.7;
-}
-
-.home {
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    width:100%;
-    min-height:49px;
-    background:var(--forest);
-    color:white;
-    border-radius:30px;
-    font-weight:700;
-    font-size:14px;
-    transition:.2s;
-}
-
-.home:hover {
-    background:var(--leaf);
-}
-
-.home:active {
-    transform:scale(.98);
-}
-
-.footer {
-    margin-top:25px;
-    color:var(--muted);
-    font-size:12px;
-}
-
-.footer strong {
-    color:var(--forest);
-}
-
-@keyframes pulse {
-    0% {box-shadow:0 0 0 0 rgba(242,182,50,.6);}
-    70% {box-shadow:0 0 0 7px rgba(242,182,50,0);}
-    100% {box-shadow:0 0 0 0 rgba(242,182,50,0);}
-}
-
-@media(min-width:700px) {
-    .sheet {
-        max-width:520px;
-        margin:0 auto 35px;
-        border-radius:25px;
-        min-height:650px;
-        box-shadow:0 20px 60px rgba(0,0,0,.2);
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-    *,*::before,*::after {
-        animation:none!important;
-        transition:none!important;
-    }
-}
+@media(min-width:700px){.sheet{border-radius:22px;margin:-30px auto 40px;max-width:520px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-
 <body>
 
-<header class="top">
-    <a href="index.html" class="brand">
-        <span class="brand-icon"></span>
-        Ayuuto
-    </a>
-</header>
+<div class="top">
+  <a class="brand" href="index.html"><i></i>Ayuuto</a>
+  <a class="out" href="login.html">Log out</a>
+</div>
+<div class="intro">
+  <h1>My groups.</h1>
+  <p>See your savings circles, the next contribution and your invite codes.</p>
+</div>
 
 <main class="sheet">
+  <div class="panel">
+    <div class="bar" id="bar" hidden>
+      <div>
+        <h2>Your groups</h2>
+        <span class="count" id="count"></span>
+      </div>
+      <a class="btn" href="create-group.html">+ New group</a>
+    </div>
 
-    <section class="content">
+    <div id="list"></div>
 
-        <div class="illustration">
-            <svg viewBox="0 0 100 100" fill="none"
-                 xmlns="http://www.w3.org/2000/svg">
+    <div class="empty" id="empty" hidden>
+      <div class="ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1F7A53" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.4.2 4 2 4 4.8"/></svg>
+      </div>
+      <h2>No groups yet</h2>
+      <p>Create your first savings group, set the monthly amount and invite your members.</p>
+      <a class="btn" href="create-group.html">Create a group</a>
+    </div>
 
-                <rect x="24" y="28" width="52" height="49"
-                      rx="9" fill="#0E3B2C"/>
-
-                <rect x="31" y="35" width="38" height="35"
-                      rx="5" fill="#E3F3E9"/>
-
-                <path d="M42 19V34M58 19V34"
-                      stroke="#F2B632" stroke-width="6"
-                      stroke-linecap="round"/>
-
-                <path d="M39 52L47 60L62 44"
-                      stroke="#1F7A53" stroke-width="5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"/>
-
-                <path d="M16 79L84 79"
-                      stroke="#F2B632" stroke-width="4"
-                      stroke-linecap="round"/>
-
-                <circle cx="79" cy="22" r="8" fill="#F2B632"/>
-                <path d="M79 18V23M79 27V27.5"
-                      stroke="#0E3B2C" stroke-width="2.5"
-                      stroke-linecap="round"/>
-
-            </svg>
-        </div>
-
-        <div class="status">
-            <span class="status-dot"></span>
-            CURRENTLY UNDER MAINTENANCE
-        </div>
-
-        <h1>We're making<br>things better.</h1>
-
-        <p class="description">
-            We're currently updating the My Groups section
-            to bring you a better, smoother and more reliable
-            Ayuuto experience.
-        </p>
-
-        <div class="notice">
-
-            <div class="notice-icon">📩</div>
-
-            <div>
-                <h3>We'll keep you informed</h3>
-                <p>
-                    As soon as this section is ready and new
-                    features are introduced, we'll notify you
-                    through SMS. Thank you for your patience.
-                </p>
-            </div>
-
-        </div>
-
-        <a href="index.html" class="home">
-            Return to Home
-        </a>
-
-        <p class="footer">
-            Thank you for being part of <strong>Ayuuto.</strong>
-            <br>
-            Together, we grow.
-        </p>
-
-    </section>
-
+    <p class="foot">Groups are saved in this browser for now.</p>
+  </div>
 </main>
+<script>
+(function(){
+  /* No backend yet: reads the groups saved by create-group.html (localStorage). */
+  var STORE = "ayuuto_groups";
+  var $ = function(id){return document.getElementById(id)};
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
+  function getGroups(){try{var a=JSON.parse(localStorage.getItem(STORE)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+  function saveGroups(a){try{localStorage.setItem(STORE,JSON.stringify(a))}catch(e){}}
+  function money(n){return "KES "+Number(n).toLocaleString("en-KE")}
+  function fmt(d){return d.getDate()+" "+MONTHS[d.getMonth()]+" "+d.getFullYear()}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+
+  /* date k months after start, keeping the day (clamped to month length) */
+  function addMonths(y,m,d,k){
+    var last=new Date(y,m+k+1,0).getDate();
+    return new Date(y,m+k,Math.min(d,last));
+  }
+  function schedule(g){
+    var p=String(g.start||"").split("-");
+    if(p.length!==3)return {text:"Date not set",done:false};
+    var y=+p[0],m=+p[1]-1,d=+p[2],n=+g.members||0;
+    var t=new Date();t.setHours(0,0,0,0);
+    for(var k=0;k<n;k++){
+      var dt=addMonths(y,m,d,k);
+      if(dt>=t){
+        var diff=Math.round((dt-t)/86400000);
+        var when=diff===0?"today":diff===1?"tomorrow":"in "+diff+" days";
+        return {text:fmt(dt)+" ("+when+")",round:k+1,total:n,done:false};
+      }
+    }
+    return {text:"All "+n+" rounds are complete",done:true};
+  }
+
+  function copy(btn,code){
+    function ok(){btn.textContent="Copied";setTimeout(function(){btn.textContent="Copy"},1800)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(ok).catch(function(){})}
+    else{try{var t=document.createElement("textarea");t.value=code;document.body.appendChild(t);t.select();document.execCommand("copy");document.body.removeChild(t);ok()}catch(e){}}
+  }
+
+  function card(g){
+    var s=schedule(g), c=el("article","card");
+    c.appendChild(el("h3","",g.name||"Untitled group"));
+    c.appendChild(el("span","tag"+(s.done?" done":""),s.done?"Completed":"Round "+s.round+" of "+s.total));
+
+    var st=el("div","stats");
+    [["Monthly amount",money(g.amount)],["Members",String(g.members)],["Pot per round",money(g.amount*g.members)],["Started",s.done||true?fmtStart(g.start):""]].forEach(function(r){
+      var b=el("div","stat");b.appendChild(el("span","",r[0]));b.appendChild(el("b","",r[1]));st.appendChild(b);
+    });
+    c.appendChild(st);
+
+    var nx=el("p","next");nx.appendChild(document.createTextNode(s.done?"Status: ":"Next contribution: "));nx.appendChild(el("b","",s.text));c.appendChild(nx);
+
+    var row=el("div","code-row"),left=el("div");
+    left.appendChild(el("small","","Invite code"));left.appendChild(el("span","c",g.code||"------"));
+    var act=el("div","actions");
+    var cp=el("button","btn alt sm","Copy");cp.type="button";cp.addEventListener("click",function(){copy(cp,g.code||"")});
+    var del=el("button","btn alt sm","Delete");del.type="button";
+    act.appendChild(cp);act.appendChild(del);
+    row.appendChild(left);row.appendChild(act);c.appendChild(row);
+
+    var cf=el("div","confirm");
+    cf.appendChild(el("div","","Delete \""+(g.name||"this group")+"\"? This cannot be undone."));
+    var ca=el("div","actions");
+    var yes=el("button","btn danger sm","Yes, delete");yes.type="button";
+    var no=el("button","btn alt sm","Cancel");no.type="button";
+    ca.appendChild(yes);ca.appendChild(no);cf.appendChild(ca);c.appendChild(cf);
+    del.addEventListener("click",function(){cf.classList.add("show");yes.focus()});
+    no.addEventListener("click",function(){cf.classList.remove("show");del.focus()});
+    yes.addEventListener("click",function(){saveGroups(getGroups().filter(function(x){return x.id!==g.id}));render()});
+    return c;
+  }
+  function fmtStart(s){var p=String(s||"").split("-");return p.length===3?fmt(new Date(+p[0],+p[1]-1,+p[2])):"-"}
+
+  function render(){
+    var gs=getGroups().slice().sort(function(a,b){return String(b.created||"").localeCompare(String(a.created||""))});
+    var list=$("list");list.textContent="";
+    $("empty").hidden=gs.length>0;
+    $("bar").hidden=gs.length===0;
+    $("count").textContent=gs.length+(gs.length===1?" group":" groups");
+    gs.forEach(function(g){list.appendChild(card(g))});
+  }
+  render();
+})();
+</script>
 </body>
 </html>
