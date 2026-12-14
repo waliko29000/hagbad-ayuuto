@@ -61,6 +61,8 @@ label .req{color:var(--err);margin-left:2px}
 .btn[disabled]{opacity:.55;cursor:default}
 .btn.alt{background:#fff;color:var(--forest);border:2px solid var(--line)}
 .btn.alt:hover{background:var(--mint)}
+.btn.wa{background:#128C4A}
+.btn.wa:hover{background:#0E7A40}
 
 .done-wrap{text-align:center;padding-top:8px}
 .big{width:68px;height:68px;margin:0 auto 14px;border-radius:50%;background:var(--leaf);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 7px var(--mint);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
@@ -134,8 +136,10 @@ label .req{color:var(--err);margin-left:2px}
       <div class="done-wrap">
         <div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
         <h2 id="doneTitle">Group created</h2>
-        <p class="sub">Share this invite code with your members so they can join.</p>
+        <p class="sub">Share the invite link with your members. When they tap it, they can join your group.</p>
         <div class="code" id="code" aria-label="Invite code"></div>
+        <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+        <button class="btn alt" id="copyLink" type="button">Copy invite link</button>
         <button class="btn alt" id="copy" type="button">Copy invite code</button>
         <a class="btn" href="dashboard.html">Go to my groups</a>
         <button class="btn alt" id="again" type="button">Create another group</button>
@@ -148,6 +152,7 @@ label .req{color:var(--err);margin-left:2px}
   /* No backend yet: groups are saved in this browser only (localStorage).
      When PHP/MySQL is ready, replace save() with a POST to your API. */
   var STORE = "ayuuto_groups";
+  var last = null;
   var $ = function(id){return document.getElementById(id)};
 
   function getGroups(){try{return JSON.parse(localStorage.getItem(STORE)||"[]")}catch(e){return []}}
@@ -160,6 +165,16 @@ label .req{color:var(--err);margin-left:2px}
     do{c="";for(var i=0;i<6;i++)c+=chars.charAt(Math.floor(Math.random()*chars.length))}
     while(existing.indexOf(c)>-1);
     return c;
+  }
+  function inviteLink(g){
+    var u=new URL("join-group.html",location.href);
+    u.search=new URLSearchParams({c:g.code,n:g.name,a:g.amount,m:g.members,s:g.start}).toString();
+    return u.href;
+  }
+  function setShare(g){
+    last=g;
+    var msg='Join my Ayuuto savings group "'+g.name+'" ('+money(g.amount)+' per month).\nTap to join: '+inviteLink(g)+'\nInvite code: '+g.code;
+    $("wa").href="https://wa.me/?text="+encodeURIComponent(msg);
   }
   function todayStr(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
 
@@ -216,13 +231,14 @@ label .req{color:var(--err);margin-left:2px}
     if(!ok){var f=document.querySelector(".input.bad input");if(f)f.focus();return}
 
     var code=makeCode(groups.map(function(g){return g.code}));
-    groups.push({id:Date.now().toString(36),name:name,amount:amount,members:members,start:start,code:code,created:new Date().toISOString()});
+    var ng={id:Date.now().toString(36),name:name,amount:amount,members:members,start:start,code:code,created:new Date().toISOString()};
+    groups.push(ng);
 
     var btn=this;
     if(!saveGroups(groups)){setErr("gnameBox","gnameErr","Could not save. Turn off private browsing and try again.");return}
     btn.disabled=true;
     $("doneTitle").textContent=name+" is ready";
-    $("code").textContent=code;
+    $("code").textContent=code;setShare(ng);
     $("s1").classList.remove("show");$("s2").classList.add("show");
     window.scrollTo({top:0,behavior:"smooth"});
     btn.disabled=false;
@@ -233,6 +249,15 @@ label .req{color:var(--err);margin-left:2px}
     function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy invite code"},1800)}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(ok).catch(function(){})}
     else{try{var t=document.createElement("textarea");t.value=c;document.body.appendChild(t);t.select();document.execCommand("copy");document.body.removeChild(t);ok()}catch(e){}}
+  });
+
+  $("copyLink").addEventListener("click",function(){
+    if(!last)return;
+    var b=this;
+    function ok(){b.textContent="Link copied";setTimeout(function(){b.textContent="Copy invite link"},1800)}
+    var t=inviteLink(last);
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok).catch(function(){})}
+    else{try{var x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();document.execCommand("copy");document.body.removeChild(x);ok()}catch(e){}}
   });
 
   $("again").addEventListener("click",function(){
