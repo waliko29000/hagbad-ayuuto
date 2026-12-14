@@ -13,6 +13,7 @@
   --forest:#0E3B2C; --leaf:#1F7A53; --mint:#E3F3E9; --paper:#FBFDFB; --card:#fff;
   --gold:#F2B632; --ink:#10211A; --muted:#51655B; --line:#CFE3D6; --err:#B3261E;
   --hc:#0E3B2C; --btn:#0E3B2C; --btnh:#1F7A53; --warnbg:#FFF4D9; --warnink:#795411; --errbg:#FDECEA;
+  --w:520px;
   --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;
   --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -27,21 +28,22 @@ a{color:var(--leaf);font-weight:700}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
 
-.top{padding:calc(12px + env(safe-area-inset-top)) 18px 0;max-width:520px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.top{padding:calc(12px + env(safe-area-inset-top)) 18px 0;max-width:var(--w);width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
 .brand{font-family:var(--head);font-weight:800;font-size:1.1rem;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
 .brand i{width:22px;height:22px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 4px #fff}
 .tools{display:flex;align-items:center;gap:10px}
 .icon{position:relative;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.icon:hover{background:rgba(255,255,255,.22)}
 .icon svg{width:20px;height:20px}
 .icon .dot{position:absolute;top:2px;right:2px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--gold);color:var(--forest);font-size:.7rem;font-weight:800;display:flex;align-items:center;justify-content:center}
 .icon .dot[hidden]{display:none}
-.avatar{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);background:var(--mint);color:var(--forest);font-family:var(--head);font-weight:800;cursor:pointer}
-.intro{max-width:520px;width:100%;margin:0 auto;padding:14px 18px 50px;color:#fff}
+.avatar{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);background:var(--mint);color:var(--forest);font-family:var(--head);font-weight:800}
+.intro{max-width:var(--w);width:100%;margin:0 auto;padding:14px 18px 50px;color:#fff}
 .intro h1{font-family:var(--head);font-weight:800;font-size:clamp(1.4rem,5.5vw,1.8rem);line-height:1.12;letter-spacing:-.02em}
 .intro p{margin-top:6px;color:#CFE6DA;font-size:.92rem}
 
 .sheet{flex:1;background:var(--paper);border-radius:22px 22px 0 0;margin-top:-30px}
-.panel{max-width:520px;margin:0 auto;padding:20px 18px calc(96px + env(safe-area-inset-bottom))}
+.panel{max-width:var(--w);margin:0 auto;padding:20px 18px calc(96px + env(safe-area-inset-bottom))}
 .tab{display:none}
 .tab.show{display:block;animation:in .3s ease-out}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -50,6 +52,7 @@ h2{font-family:var(--head);font-weight:800;font-size:1.2rem;color:var(--hc);line
 h3{font-family:var(--head);font-weight:800;font-size:1.02rem;color:var(--hc);line-height:1.2}
 .sec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px}
 .sec:first-child{margin-top:0}
+.cols .sec:first-child{margin-top:22px}
 .sec .lnk{font-size:.84rem;background:none;border:0;color:var(--leaf);font-weight:700;cursor:pointer}
 .muted{color:var(--muted);font-size:.88rem}
 
@@ -74,13 +77,6 @@ h3{font-family:var(--head);font-weight:800;font-size:1.02rem;color:var(--hc);lin
 .sc small{display:block;font-size:.76rem;color:var(--muted)}
 .sc.hero{background:var(--forest);border-color:var(--forest)}
 .sc.hero span,.sc.hero small{color:#CFE6DA}.sc.hero b{color:#fff}
-
-.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.qa button,.qa a{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;
-  font-size:.74rem;font-weight:700;color:var(--hc);text-decoration:none;text-align:center;transition:background .15s}
-.qa button:hover,.qa a:hover{background:var(--mint)}
-.qa svg{width:24px;height:24px;stroke:var(--leaf)}
-@media(max-width:360px){.qa{grid-template-columns:repeat(2,1fr)}}
 
 .item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-left-width:5px;border-radius:14px;padding:12px 14px;margin-bottom:8px;width:100%;text-align:left}
 button.item{cursor:pointer}
@@ -116,7 +112,7 @@ label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px;color:var(
 .error{margin-top:4px;font-size:.84rem;color:var(--err);font-weight:500}
 .hint{margin-top:5px;font-size:.8rem;color:var(--muted)}
 
-.avatar.big{width:76px;height:76px;font-size:1.6rem;cursor:default;margin:0 auto 10px;display:flex;align-items:center;justify-content:center}
+.avatar.big{width:76px;height:76px;font-size:1.6rem;margin:0 auto 10px;display:flex;align-items:center;justify-content:center}
 .who{text-align:center;margin-bottom:16px}
 .who h2{margin-top:2px}
 .set{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -147,7 +143,6 @@ label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px;color:var(
 .ph h2{word-break:break-word}
 .x{width:38px;height:38px;border-radius:50%;border:0;background:var(--mint);color:var(--hc);font-size:1.3rem;cursor:pointer;flex:none}
 .pb{overflow:auto;padding:16px 18px calc(24px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
-@media(min-width:700px){.ov{align-items:center}.pane{border-radius:22px;max-height:86dvh}}
 
 .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--forest);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:.88rem;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -158,13 +153,29 @@ summary{font-weight:700;color:var(--hc);cursor:pointer}
 details p{margin-top:8px;color:var(--muted);font-size:.9rem}
 .rnd{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem}
 .rnd:last-child{border-bottom:0}
-.rnd .n{width:28px;height:28px;border-radius:50%;background:var(--mint);color:var(--hc);font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center;flex:none}
+.rnd .n{width:30px;height:30px;border-radius:50%;background:var(--mint);color:var(--hc);font-weight:800;font-size:.78rem;display:flex;align-items:center;justify-content:center;flex:none}
 .rnd .n.me{background:var(--gold);color:var(--forest)}
 .rnd .t{flex:1;min-width:0}.rnd .t small{display:block;color:var(--muted);font-size:.78rem}
 
-@media(min-width:700px){.sheet{border-radius:22px;margin:-30px auto 40px;max-width:520px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)}.panel{padding-bottom:40px}.nav{position:sticky;bottom:0;max-width:520px;margin:0 auto 20px;border-radius:18px;border:2px solid var(--line)}}
+/* Tablet: keep the bottom bar, widen the sheet */
+@media(min-width:700px){
+  .ov{align-items:center}.pane{border-radius:22px;max-height:86dvh}
+  .sheet{border-radius:22px;margin:-30px auto 40px;max-width:var(--w);width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+}
+/* Computer: wide layout, side menu instead of the bottom bar */
+@media(min-width:900px){
+  :root{--w:1040px}
+  body{padding-left:200px}
+  .panel{padding-bottom:40px}
+  .nav{top:0;right:auto;width:200px;border-top:0;border-right:2px solid var(--line);padding:24px 12px;justify-content:flex-start;align-items:flex-start}
+  .nav div{flex-direction:column;gap:6px;max-width:none}
+  .nav button{flex:none;flex-direction:row;gap:12px;padding:12px 14px;font-size:.92rem}
+  #tab-home .grid2{grid-template-columns:repeat(4,1fr)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}
+  .toast{bottom:30px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{.top,.intro,.nav,.ov,.toast,.qa,.noprint{display:none!important}body{background:#fff}.sheet{margin:0;border-radius:0}}
+@media print{.top,.intro,.nav,.ov,.toast,.noprint{display:none!important}body{background:#fff;padding:0}.sheet{margin:0;border-radius:0}}
 </style>
 </head>
 <body>
@@ -176,11 +187,13 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/></svg>
       <span class="dot" id="bellDot" hidden></span>
     </button>
-    <button class="avatar" id="avatarBtn" type="button" aria-label="My profile">?</button>
+    <button class="icon" id="helpBtn" type="button" aria-label="Help and support">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.7 2.7 0 015.2 1c0 1.8-2.5 2.2-2.5 3.8"/><path d="M12 17.4h.01"/></svg>
+    </button>
   </div>
 </div>
 <div class="intro">
-  <h1 id="hello">Hi</h1>
+  <h1 id="hello">Welcome</h1>
   <p id="today"></p>
 </div>
 
@@ -214,8 +227,11 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
 (function(){
   "use strict";
   /* No backend yet: everything is saved in this browser (localStorage).
-     Real M-Pesa payments, SMS reminders and members on other phones need the online version. */
-  var SUPPORT_PHONE = ""; /* e.g. "254712345678" to show a WhatsApp support button in Help */
+     PAYMENTS: the app never records a payment by hand. When the M-Pesa callback exists, it must add
+     entries to "ayuuto_payments" shaped {id, groupId, round, amount, code (M-Pesa receipt), date (ISO), by (payer phone)}.
+     MEMBERS: when members join, add them to the group's "memberList" as {phone, name, joined (ISO)} in join order.
+     The payout order is the join order, fixed once the group is created. */
+  var SUPPORT_PHONE = "";
   var K = {groups:"ayuuto_groups", pays:"ayuuto_payments", users:"ayuuto_users", session:"ayuuto_session", phones:"ayuuto_registered_phones"};
 
   var phone = null;
@@ -234,11 +250,12 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
   function clean(v){var d=digits(v);if(d.indexOf("254")===0)d=d.slice(3);else if(d.charAt(0)==="0")d=d.slice(1);return d}
   function pretty(d){return d.replace(/(\d{3})(\d{3})(\d{0,3})/,function(m,a,b,c){return (a+" "+b+" "+c).trim()})}
   function fmt(d){return d.getDate()+" "+MONTHS[d.getMonth()]+" "+d.getFullYear()}
+  function fmtISO(s){var d=new Date(s);return isNaN(d)?"-":fmt(d)}
   function todayD(){var t=new Date();t.setHours(0,0,0,0);return t}
   function addMonths(y,m,d,k){var last=new Date(y,m+k+1,0).getDate();return new Date(y,m+k,Math.min(d,last))}
   function whenText(dt,t){var n=Math.round((dt-t)/86400000);return n<0?Math.abs(n)+(Math.abs(n)===1?" day":" days")+" ago":n===0?"today":n===1?"tomorrow":"in "+n+" days"}
   function icon(p){var s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("fill","none");s.setAttribute("stroke-width","2");s.setAttribute("stroke-linecap","round");s.setAttribute("stroke-linejoin","round");s.innerHTML=p;return s}
-  var ICO={plus:'<path d="M12 5v14M5 12h14"/>',join:'<path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/>',pay:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/>',invite:'<path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',groups:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.4.2 4 2 4 4.8"/>'};
+  var GROUPS_ICO='<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.4.2 4 2 4 4.8"/>';
 
   /* ---------- user ---------- */
   var users = read(K.users,{});
@@ -246,52 +263,78 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
   function me(){return users[phone]}
   function saveMe(){write(K.users,users)}
   function applyTheme(){document.documentElement.setAttribute("data-theme",me().theme==="dark"?"dark":"light")}
-  function initials(){var n=(me().name||"").trim().split(/\s+/).filter(Boolean);return n.length?(n[0][0]+(n[1]?n[1][0]:"")).toUpperCase():"?"}
-  function firstName(){var n=(me().name||"").trim().split(/\s+/)[0];return n||"there"}
+  function ini(n){var a=(n||"").trim().split(/\s+/).filter(Boolean);return a.length?(a[0][0]+(a[1]?a[1][0]:"")).toUpperCase():"?"}
+  function initials(){return ini(me().name)}
+  function firstName(){return (me().name||"").trim().split(/\s+/)[0]||""}
   applyTheme();
+
+  /* ---------- members (payout order = join order, fixed) ---------- */
+  function members(g){
+    var l=(g.memberList||[]).slice();
+    if(!l.some(function(m){return m.phone===phone}))l.unshift({phone:phone,name:me().name||"You",joined:g.created});
+    return l;
+  }
+  function turnOf(g){var l=members(g);for(var i=0;i<l.length;i++)if(l[i].phone===phone)return i+1;return 0}
+  function who(m){return m.phone===phone?"You":(m.name||"Member")}
+  function recName(g,k){var m=g._ml&&g._ml[k];return m?who(m):"Open slot"}
+  function potText(n){return n==="You"?"your pot":n==="Open slot"?"a pot not yet assigned":"the pot of "+n}
+  function paidBy(M,g,n,ph){return M.ps.some(function(p){return p.groupId===g.id&&p.round===n&&(p.by||phone)===ph})}
 
   /* ---------- model ---------- */
   function model(){
     var gs=read(K.groups,[]).filter(Boolean), ps=read(K.pays,[]), t=todayD(), paid={};
-    ps.forEach(function(p){paid[p.groupId+"|"+p.round]=p});
-    var M={t:t,gs:gs,ps:ps,total:0,pending:0,active:0,attention:[],upcoming:[],nextPayout:null,nextDue:null,payable:[]};
+    ps.forEach(function(p){if((p.by||phone)===phone)paid[p.groupId+"|"+p.round]=p});
+    var M={t:t,gs:gs,ps:ps,total:0,pending:0,active:0,attention:[],upcoming:[],nextPay:null,myPay:null,nextDue:null,roundIn:0,roundOf:0};
     ps.forEach(function(p){M.total+=Number(p.amount)||0});
+    if(!me().name)M.attention.push({kind:"info",tab:"profile",text:"Add your name",sub:"Members see it in the member list and the ledger",amt:""});
     gs.forEach(function(g){
-      var p=String(g.start||"").split("-"), n=+g.members||0, rs=[];
+      var p=String(g.start||"").split("-"), n=+g.members||0, rs=[], amt=Number(g.amount)||0;
+      g._ml=members(g);g._turn=turnOf(g);
       if(p.length===3){
-        for(var k=0;k<n;k++){var pay=paid[g.id+"|"+(k+1)];rs.push({n:k+1,date:addMonths(+p[0],+p[1]-1,+p[2],k),pay:pay||null,paid:!!pay,status:pay?"paid":""})}
+        for(var k=0;k<n;k++){var py=paid[g.id+"|"+(k+1)];rs.push({n:k+1,date:addMonths(+p[0],+p[1]-1,+p[2],k),pay:py||null,paid:!!py,status:py?"paid":""})}
       }
       var found=false;
       rs.forEach(function(r){if(r.paid)return;if(r.date<t)r.status="overdue";else if(!found){r.status="next";found=true}else r.status="upcoming"});
       g._r=rs;g._n=n;g._paid=rs.filter(function(r){return r.paid}).length;
       g._cur=rs.filter(function(r){return !r.paid})[0]||null;
       g._done=n>0&&g._paid===n;
-      g._pot=(Number(g.amount)||0)*n;
-      if(!g._done)M.active++;
+      g._pot=amt*n;
+      var past=rs.filter(function(r){return r.date<=t});g._now=past.length?past[past.length-1]:(rs[0]||null);
+      if(!g._done){
+        M.active++;
+        if(g._now){M.roundOf+=g._pot;ps.forEach(function(x){if(x.groupId===g.id&&x.round===g._now.n)M.roundIn+=Number(x.amount)||0})}
+      }
       rs.forEach(function(r){
         if(r.status==="overdue"||r.status==="next"){
-          M.payable.push({g:g,r:r});M.pending+=Number(g.amount)||0;
+          M.pending+=amt;
           if(!M.nextDue||r.date<M.nextDue.r.date)M.nextDue={g:g,r:r};
         }
-        if(r.status==="overdue")M.attention.push({kind:"bad",g:g,text:g.name+": round "+r.n+" was due "+fmt(r.date),sub:"Overdue by "+whenText(r.date,t).replace(" ago",""),amt:money(g.amount)});
-        else if(r.status==="next"&&Math.round((r.date-t)/86400000)<=3)M.attention.push({kind:"warn",g:g,text:g.name+": round "+r.n+" is due "+whenText(r.date,t),sub:fmt(r.date),amt:money(g.amount)});
-        if(!r.paid&&r.date>=t)M.upcoming.push({date:r.date,text:"Contribute to "+g.name,sub:"Round "+r.n,amt:money(g.amount),g:g});
+        if(r.status==="overdue")M.attention.push({kind:"bad",g:g,text:g.name+": round "+r.n+" was due "+fmt(r.date),sub:"Overdue by "+whenText(r.date,t).replace(" ago",""),amt:money(amt)});
+        else if(r.status==="next"&&Math.round((r.date-t)/86400000)<=3)M.attention.push({kind:"warn",g:g,text:g.name+": round "+r.n+" is due "+whenText(r.date,t),sub:fmt(r.date),amt:money(amt)});
+        if(!r.paid&&r.date>=t)M.upcoming.push({date:r.date,text:"Contribute to "+g.name,sub:"Round "+r.n,amt:money(amt),g:g});
       });
-      if(g.myTurn&&rs[g.myTurn-1]){
-        var pr=rs[g.myTurn-1];
-        if(pr.date>=t){
-          M.upcoming.push({date:pr.date,text:"Your payout from "+g.name,sub:"Round "+pr.n,amt:money(g._pot),g:g,payout:true});
-          if(!M.nextPayout||pr.date<M.nextPayout.date)M.nextPayout={date:pr.date,amount:g._pot,g:g};
-        }
-      }else if(!g._done&&n>0){
-        M.attention.push({kind:"info",g:g,text:g.name+": set the month you receive the pot",sub:"Open the group and choose your turn",amt:""});
+      var fr=rs.filter(function(r){return r.date>=t})[0];
+      if(fr){
+        var pa={date:fr.date,amount:g._pot,who:recName(g,fr.n-1),g:g};
+        M.upcoming.push({date:fr.date,text:"Payout to "+pa.who+" from "+g.name,sub:"Round "+fr.n,amt:money(g._pot),g:g,payout:true});
+        if(!M.nextPay||fr.date<M.nextPay.date)M.nextPay=pa;
       }
+      var mr=g._turn&&rs[g._turn-1];
+      if(mr&&mr.date>=t&&(!M.myPay||mr.date<M.myPay.date))M.myPay={date:mr.date,amount:g._pot,g:g};
     });
     M.upcoming.sort(function(a,b){return a.date-b.date});
     var order={bad:0,warn:1,info:2};M.attention.sort(function(a,b){return order[a.kind]-order[b.kind]});
     return M;
   }
   function pendingCount(M){return M.attention.filter(function(a){return a.kind!=="info"}).length}
+
+  /* Every payment ever received, newest first. Entries are never edited or removed here. */
+  function ledgerRows(M){
+    return M.ps.map(function(p){
+      var g=M.gs.filter(function(x){return x.id===p.groupId})[0],by=p.by||phone,m=g?g._ml.filter(function(y){return y.phone===by})[0]:null;
+      return {p:p,g:g,payer:by===phone?"You":(m?m.name:"Member"),pot:g?recName(g,p.round-1):"-"};
+    }).sort(function(a,b){return String(b.p.date).localeCompare(String(a.p.date))});
+  }
 
   /* ---------- ui helpers ---------- */
   var toastT;
@@ -314,7 +357,7 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
   function sec(title,linkText,fn){var s=el("div","sec");s.appendChild(el("h3","",title));if(linkText){var l=el("button","lnk",linkText);l.type="button";l.addEventListener("click",fn);s.appendChild(l)}return s}
   function sc(label,value,note,cls){var d=el("div","sc"+(cls?" "+cls:""));d.appendChild(el("span","",label));d.appendChild(el("b","",value));if(note)d.appendChild(el("small","",note));return d}
   function emptyBox(title,text,cta){
-    var e=el("div","empty"),i=el("div","ico");i.appendChild(icon(ICO.groups));e.appendChild(i);e.appendChild(el("h2","",title));e.appendChild(el("p","",text));
+    var e=el("div","empty"),i=el("div","ico");i.appendChild(icon(GROUPS_ICO));e.appendChild(i);e.appendChild(el("h2","",title));e.appendChild(el("p","",text));
     if(cta)e.appendChild(cta);return e;
   }
   function createLink(text,cls){var a=el("a","btn "+(cls||""),text);a.href="create-group.html";return a}
@@ -322,6 +365,11 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
     var r=el(fn?"button":"div","item "+a.kind);if(fn){r.type="button";r.addEventListener("click",fn)}
     var t=el("div","t",a.text);if(a.sub)t.appendChild(el("small","",a.sub));r.appendChild(t);
     if(a.amt)r.appendChild(el("span","amt",a.amt));return r;
+  }
+  function openAtt(a){return function(){if(a.tab)switchTab(a.tab);else if(a.g)showGroup(a.g.id)}}
+  function ledgerItem(x){
+    var d=new Date(x.p.date);
+    return itemRow({kind:"ok",text:x.payer+" paid "+(x.g?x.g.name:"a group")+", round "+x.p.round,sub:(isNaN(d)?"":fmt(d)+" - ")+"Into "+potText(x.pot)+" - M-Pesa "+x.p.code,amt:money(x.p.amount)});
   }
   function groupCard(g){
     var c=el("button","gcard");c.type="button";
@@ -338,6 +386,27 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
   }
   function byNewest(a,b){return String(b.created||"").localeCompare(String(a.created||""))}
 
+  /* Who has paid this round: every member, their join date and a paid / not paid status. */
+  function roundBoard(g,M){
+    var r=g._now,card=el("div","card");
+    card.appendChild(el("h3","",g.name||"Untitled group"));
+    if(!r){card.appendChild(el("p","muted","No schedule yet."));return card}
+    var paidN=g._ml.filter(function(m){return paidBy(M,g,r.n,m.phone)}).length;
+    var sub=el("p","muted","Round "+r.n+" of "+g._n+" - due "+fmt(r.date)+" - goes to "+recName(g,r.n-1));sub.style.margin="2px 0 0";card.appendChild(sub);
+    var bar=el("div","bar"),bi=el("i");bi.style.width=(g._n?Math.round(paidN/g._n*100):0)+"%";bar.appendChild(bi);card.appendChild(bar);
+    var cnt=el("p","muted",paidN+" of "+g._n+" members paid");cnt.style.margin="6px 0 4px";card.appendChild(cnt);
+    g._ml.forEach(function(m){
+      var ok=paidBy(M,g,r.n,m.phone),late=!ok&&r.date<M.t,row=el("div","rnd");
+      row.appendChild(el("div","n"+(m.phone===phone?" me":""),ini(m.name)));
+      var t=el("div","t",who(m));t.appendChild(el("small","","Joined "+fmtISO(m.joined)));row.appendChild(t);
+      row.appendChild(el("span","badge"+(ok?"":late?" bad":" warn"),ok?"Paid":late?"Not paid - late":"Not paid yet"));
+      card.appendChild(row);
+    });
+    var open=g._n-g._ml.length;
+    if(open>0){var o=el("div","rnd");o.appendChild(el("div","n","+"));var ot=el("div","t",open+(open===1?" open slot":" open slots"));ot.appendChild(el("small","","Members appear here when they join"));o.appendChild(ot);card.appendChild(o)}
+    return card;
+  }
+
   /* ---------- tabs ---------- */
   var TABS=["home","groups","pot","profile"];
   function switchTab(name){
@@ -348,58 +417,47 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
     window.scrollTo({top:0});
   }
   Array.prototype.forEach.call(document.querySelectorAll(".nav button"),function(b){b.addEventListener("click",function(){switchTab(b.dataset.tab)})});
-  $("avatarBtn").addEventListener("click",function(){switchTab("profile")});
+  $("helpBtn").addEventListener("click",showHelp);
   $("bell").addEventListener("click",showNotifications);
 
   /* ---------- HOME ---------- */
   function renderHome(M){
     var c=$("tab-home");c.textContent="";
     var g=el("div","grid2");
-    g.appendChild(sc("Total saved",money(M.total),"across all groups","hero"));
-    g.appendChild(sc("Next payout",M.nextPayout?money(M.nextPayout.amount):"-",M.nextPayout?fmt(M.nextPayout.date):"Set your turn in a group"));
-    g.appendChild(sc("Next contribution",M.nextDue?money(M.nextDue.g.amount):"-",M.nextDue?fmt(M.nextDue.r.date):"Nothing due"));
+    g.appendChild(sc("Total received",money(M.total),M.roundOf?money(M.roundIn)+" of "+money(M.roundOf)+" this round":"from all members","hero"));
+    g.appendChild(sc("Next payout",M.nextPay?money(M.nextPay.amount):"-",M.nextPay?M.nextPay.who+" - "+fmt(M.nextPay.date):"No payout scheduled"));
+    g.appendChild(sc("Your next contribution",M.nextDue?money(M.nextDue.g.amount):"-",M.nextDue?fmt(M.nextDue.r.date):"Nothing due"));
     g.appendChild(sc("Active groups",String(M.active),M.gs.length+" in total"));
     c.appendChild(g);
 
-    c.appendChild(sec("Quick actions"));
-    var q=el("div","qa");
-    var a1=el("a","");a1.href="create-group.html";a1.appendChild(icon(ICO.plus));a1.appendChild(document.createTextNode("Create group"));q.appendChild(a1);
-    [["Join",ICO.join,showJoin],["Pay",ICO.pay,function(){showPay()}],["Invite",ICO.invite,inviteFlow]].forEach(function(x){
-      var b=el("button","");b.type="button";b.appendChild(icon(x[1]));b.appendChild(document.createTextNode(x[0]));b.addEventListener("click",x[2]);q.appendChild(b);
-    });
-    c.appendChild(q);
+    var cols=el("div","cols"),a=el("div"),b=el("div");cols.appendChild(a);cols.appendChild(b);c.appendChild(cols);
 
-    c.appendChild(sec("Needs attention"));
-    if(!M.gs.length){
-      c.appendChild(emptyBox("Start your first group","Create a savings group, set the monthly amount and invite your members.",createLink("Create a group")));
-    }else if(!M.attention.length){
-      c.appendChild(itemRow({kind:"ok",text:"You are all caught up",sub:"No payments due soon.",amt:""}));
-    }else{
-      M.attention.slice(0,4).forEach(function(a){c.appendChild(itemRow(a,function(){showGroup(a.g.id)}))});
+    a.appendChild(sec("Needs attention"));
+    if(!M.gs.length)a.appendChild(emptyBox("Start your first group","Open Groups to create a savings group and invite your members.",null));
+    M.attention.slice(0,4).forEach(function(x){a.appendChild(itemRow(x,openAtt(x)))});
+    if(M.gs.length&&!M.attention.length)a.appendChild(itemRow({kind:"ok",text:"You are all caught up",sub:"No payments due soon.",amt:""}));
+
+    var live=M.gs.filter(function(x){return !x._done});
+    if(live.length){
+      a.appendChild(sec("Who has paid this round"));
+      live.slice(0,3).forEach(function(x){a.appendChild(roundBoard(x,M))});
     }
 
     if(M.upcoming.length){
-      c.appendChild(sec("Upcoming"));
+      b.appendChild(sec("Upcoming"));
       M.upcoming.slice(0,5).forEach(function(u){
-        c.appendChild(itemRow({kind:u.payout?"ok":"info",text:u.text,sub:fmt(u.date)+" ("+whenText(u.date,M.t)+") - "+u.sub,amt:u.amt},function(){showGroup(u.g.id)}));
+        b.appendChild(itemRow({kind:u.payout?"ok":"info",text:u.text,sub:fmt(u.date)+" ("+whenText(u.date,M.t)+") - "+u.sub,amt:u.amt},function(){showGroup(u.g.id)}));
       });
     }
+
+    b.appendChild(sec("Ledger","See all",function(){switchTab("pot")}));
+    var L=ledgerRows(M);
+    if(!L.length)b.appendChild(el("p","muted","No payments received yet. Each payment appears here once M-Pesa confirms it."));
+    L.slice(0,5).forEach(function(x){b.appendChild(ledgerItem(x))});
 
     if(M.gs.length){
-      c.appendChild(sec("Your groups","See all",function(){switchTab("groups")}));
-      M.gs.slice().sort(byNewest).slice(0,2).forEach(function(x){c.appendChild(groupCard(x))});
-    }
-
-    var act=[];
-    M.gs.forEach(function(x){act.push({ts:x.created||"",text:"You created "+x.name})});
-    M.ps.forEach(function(p){var x=M.gs.filter(function(y){return y.id===p.groupId})[0];act.push({ts:p.date||"",text:"You paid "+money(p.amount)+(x?" to "+x.name:"")})});
-    act.sort(function(a,b){return String(b.ts).localeCompare(String(a.ts))});
-    if(act.length){
-      c.appendChild(sec("Recent activity"));
-      act.slice(0,5).forEach(function(a){
-        var d=a.ts?new Date(a.ts):null;
-        c.appendChild(itemRow({kind:"info",text:a.text,sub:d&&!isNaN(d)?fmt(d):"",amt:""}));
-      });
+      b.appendChild(sec("Your groups","See all",function(){switchTab("groups")}));
+      M.gs.slice().sort(byNewest).slice(0,2).forEach(function(x){b.appendChild(groupCard(x))});
     }
   }
 
@@ -417,39 +475,47 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
     var c=$("tab-pot");c.textContent="";
     var h=el("div","sec");h.appendChild(el("h2","","My pot"));c.appendChild(h);
     var g=el("div","grid2");
-    g.appendChild(sc("Contributed",money(M.total),M.ps.length+(M.ps.length===1?" payment":" payments"),"hero"));
-    g.appendChild(sc("Pending",money(M.pending),"overdue and next due"));
-    g.appendChild(sc("Next payout",M.nextPayout?money(M.nextPayout.amount):"-",M.nextPayout?fmt(M.nextPayout.date):"Not set"));
+    g.appendChild(sc("Total received",money(M.total),M.ps.length+(M.ps.length===1?" payment":" payments")+" from all members","hero"));
+    g.appendChild(sc("You still owe",money(M.pending),"overdue and next due"));
+    g.appendChild(sc("Your payout",M.myPay?money(M.myPay.amount):"-",M.myPay?fmt(M.myPay.date):"Not scheduled yet"));
     g.appendChild(sc("Groups",String(M.gs.length),M.active+" active"));
     c.appendChild(g);
 
-    c.appendChild(sec("Expected payouts"));
+    c.appendChild(sec("Your payout dates"));
     var any=false;
     M.gs.forEach(function(x){
-      if(x.myTurn&&x._r[x.myTurn-1]){any=true;var r=x._r[x.myTurn-1];
-        c.appendChild(itemRow({kind:r.date<M.t?"info":"ok",text:x.name,sub:"Round "+r.n+" - "+fmt(r.date)+(r.date<M.t?" (date passed)":" ("+whenText(r.date,M.t)+")"),amt:money(x._pot)},function(){showGroup(x.id)}));
-      }
+      var r=x._turn&&x._r[x._turn-1];
+      if(r){any=true;c.appendChild(itemRow({kind:r.date<M.t?"info":"ok",text:x.name,sub:"Round "+r.n+" - "+fmt(r.date)+(r.date<M.t?" (date passed)":" ("+whenText(r.date,M.t)+")")+" - locked",amt:money(x._pot)},function(){showGroup(x.id)}));}
     });
-    if(!any)c.appendChild(el("p","muted","Choose your payout month inside a group to see it here."));
+    if(!any)c.appendChild(el("p","muted","Your payout dates appear here once you are in a group."));
 
-    c.appendChild(sec("Transactions"));
-    if(!M.ps.length){c.appendChild(el("p","muted","No payments recorded yet. Use Pay to record a contribution."))}
-    else{
-      M.ps.slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))}).forEach(function(p){
-        var x=M.gs.filter(function(y){return y.id===p.groupId})[0],d=new Date(p.date);
-        c.appendChild(itemRow({kind:"ok",text:(x?x.name:"Deleted group")+" - round "+p.round,sub:(isNaN(d)?"":fmt(d)+" - ")+"M-Pesa "+p.code,amt:money(p.amount)}));
-      });
+    c.appendChild(sec("Statement"));
+    var fb=el("div","input"),fs=el("select");fs.setAttribute("aria-label","Filter by group");fb.style.marginBottom="10px";
+    var o0=el("option","","All groups");o0.value="";fs.appendChild(o0);
+    M.gs.forEach(function(x){var o=el("option","",x.name);o.value=x.id;fs.appendChild(o)});
+    fb.appendChild(fs);c.appendChild(fb);
+    var lst=el("div");c.appendChild(lst);
+    function draw(){
+      lst.textContent="";
+      var L=ledgerRows(M).filter(function(x){return !fs.value||x.p.groupId===fs.value}),tot=0;
+      if(!L.length){lst.appendChild(el("p","muted","No payments received yet. Each payment appears here once M-Pesa confirms it."));return}
+      L.forEach(function(x){tot+=Number(x.p.amount)||0;lst.appendChild(ledgerItem(x))});
+      var tp=el("p","muted","Total in this statement: "+money(tot));tp.style.margin="4px 0 8px";lst.appendChild(tp);
+    }
+    fs.addEventListener("change",draw);draw();
+    if(M.ps.length){
       var tr=el("div","row noprint");tr.style.marginTop="6px";
-      tr.appendChild(btn("Download statement (CSV)","alt",downloadCsv));
+      tr.appendChild(btn("Download statement (CSV)","alt",function(){downloadCsv(M,fs.value)}));
       tr.appendChild(btn("Print","alt",function(){window.print()}));
       c.appendChild(tr);
     }
-    var pb=btn("Record a payment","full noprint",function(){showPay()});pb.style.marginTop="12px";c.appendChild(pb);
   }
   function csvCell(v){v=String(v==null?"":v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
-  function downloadCsv(){
-    var gs=read(K.groups,[]),ps=read(K.pays,[]),rows=[["Date","Group","Round","Amount (KES)","M-Pesa code"]];
-    ps.forEach(function(p){var g=gs.filter(function(x){return x.id===p.groupId})[0];rows.push([p.date?String(p.date).slice(0,10):"",g?g.name:"Deleted group",p.round,p.amount,p.code])});
+  function downloadCsv(M,gid){
+    var rows=[["Date","Paid by","Group","Round","Amount (KES)","M-Pesa receipt","Pot of"]];
+    ledgerRows(M).filter(function(x){return !gid||x.p.groupId===gid}).forEach(function(x){
+      rows.push([x.p.date?String(x.p.date).slice(0,10):"",x.payer,x.g?x.g.name:"",x.p.round,x.p.amount,x.p.code,x.pot]);
+    });
     var csv=rows.map(function(r){return r.map(csvCell).join(",")}).join("\r\n");
     try{
       var u=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");
@@ -526,7 +592,7 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
     var M=model();
     openSheet("Notifications",function(b){
       if(!M.attention.length){b.appendChild(emptyBox("You are all caught up","New reminders will show up here.",null));return}
-      M.attention.forEach(function(a){b.appendChild(itemRow(a,function(){showGroup(a.g.id)}))});
+      M.attention.forEach(function(a){b.appendChild(itemRow(a,function(){closeSheet();openAtt(a)()}))});
     });
   }
 
@@ -534,8 +600,9 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
   function showHelp(){
     openSheet("Help and support",function(b){
       [["How does an Ayuuto group work?","Every member pays the same amount each month. Each month one member receives the whole pot, until everyone has had a turn."],
-       ["How do I pay my contribution?","Send the money by M-Pesa as your group agrees, then tap Pay and enter the M-Pesa confirmation code. Automatic M-Pesa payments are coming with the online version."],
-       ["How do I choose my payout month?","Open your group and pick your turn under Your payout turn."],
+       ["How do I pay my contribution?","Pay through M-Pesa. M-Pesa confirms the payment to Ayuuto automatically and it appears in the ledger. Nobody can mark a payment as paid by hand."],
+       ["When do I receive the pot?","The payout order and dates are set when the group is created. They are locked: no member and no group owner can change them."],
+       ["How do I see who has paid?","Home shows every member of each group, their join date, and whether they have paid this round. Late payments are marked automatically."],
        ["How do I invite members?","Open a group, then share the invite code or use the WhatsApp button."],
        ["Why can't other phones see my group yet?","Groups are saved in this browser for now. Sharing groups between phones will work once the online version is live."]
       ].forEach(function(f){var d=el("details");d.appendChild(el("summary","",f[0]));d.appendChild(el("p","",f[1]));b.appendChild(d)});
@@ -564,118 +631,57 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
     });
   }
 
-  /* ---------- INVITE / PAY ---------- */
-  function inviteFlow(){
-    var M=model();
-    if(!M.gs.length){toast("Create a group first");return}
-    if(M.gs.length===1){showGroup(M.gs[0].id);return}
-    openSheet("Invite to which group?",function(b){M.gs.forEach(function(g){b.appendChild(groupCard(g))})});
-  }
-  function showPay(preId,preRound){
-    var M=model();
-    if(!M.gs.length){toast("Create a group first");return}
-    if(!M.payable.length){toast("You are all paid up");return}
-    openSheet("Record a payment",function(b){
-      var p=el("p","muted","Pay by M-Pesa first, then enter the confirmation code from the SMS.");p.style.marginBottom="14px";b.appendChild(p);
-      var f=el("div","field"),l=el("label","","Contribution");l.setAttribute("for","pyRound");f.appendChild(l);
-      var bx=el("div","input"),s=el("select");s.id="pyRound";
-      M.payable.forEach(function(x){var o=el("option","",x.g.name+" - round "+x.r.n+" ("+fmt(x.r.date)+")"+(x.r.status==="overdue"?" - overdue":""));o.value=x.g.id+"|"+x.r.n;if(x.g.id===preId&&x.r.n===preRound)o.selected=true;s.appendChild(o)});
-      bx.appendChild(s);f.appendChild(bx);b.appendChild(f);
-      var am=el("p","muted");am.style.margin="-4px 0 12px";b.appendChild(am);
-      function pick(){return M.payable.filter(function(y){return y.g.id+"|"+y.r.n===s.value})[0]}
-      function amt(){var x=pick();am.textContent="Amount: "+(x?money(x.g.amount):"-")}
-      s.addEventListener("change",amt);amt();
-      var f2=el("div","field"),l2=el("label","","M-Pesa confirmation code");l2.setAttribute("for","pyCode");f2.appendChild(l2);
-      var b2=el("div","input"),i=el("input");i.id="pyCode";i.type="text";i.maxLength=10;i.autocomplete="off";i.placeholder="e.g. SHK1A2B3C4";b2.appendChild(i);f2.appendChild(b2);
-      var er=el("p","error");er.setAttribute("role","alert");f2.appendChild(er);f2.appendChild(el("p","hint","10 letters and numbers. Each code can be used only once."));b.appendChild(f2);
-      i.addEventListener("input",function(){this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,"");b2.classList.remove("bad");er.textContent=""});
-      function go(){
-        var code=i.value.trim(),sel=pick();
-        b2.classList.remove("bad");er.textContent="";
-        if(!code){b2.classList.add("bad");er.textContent="The M-Pesa code is required.";i.focus();return}
-        if(!/^[A-Z0-9]{10}$/.test(code)){b2.classList.add("bad");er.textContent="The code must be 10 letters and numbers.";i.focus();return}
-        var ps=read(K.pays,[]);
-        if(ps.some(function(x){return x.code===code})){b2.classList.add("bad");er.textContent="This code has already been used for another payment.";i.focus();return}
-        if(!sel)return;
-        ps.push({id:Date.now().toString(36),groupId:sel.g.id,round:sel.r.n,amount:Number(sel.g.amount),code:code,date:new Date().toISOString()});
-        if(!write(K.pays,ps)){er.textContent="Could not save. Turn off private browsing and try again.";return}
-        toast("Payment recorded");renderAll();
-        if(preId)showGroup(preId);else closeSheet();
-      }
-      i.addEventListener("keydown",function(e){if(e.key==="Enter")go()});
-      b.appendChild(btn("Save payment","full",go));
-    });
-  }
-
   /* ---------- GROUP DETAIL ---------- */
   function showGroup(id){
     var M=model(),g=M.gs.filter(function(x){return x.id===id})[0];
     if(!g){closeSheet();return}
     openSheet(g.name||"Group",function(b){
-      var admin=g.role!=="member";
+      var admin=g.role!=="member",gotPay=M.ps.some(function(p){return p.groupId===g.id}),got=0;
+      M.ps.forEach(function(p){if(p.groupId===g.id)got+=Number(p.amount)||0});
       b.appendChild(el("span","badge"+(g._cur&&g._cur.status==="overdue"?" bad":""),g._done?"Completed":g._cur?"Round "+g._cur.n+" of "+g._n+(g._cur.status==="overdue"?" - overdue":""):"Round 1 of "+g._n));
       var br=el("div","bar"),bi=el("i");bi.style.width=(g._n?Math.round(g._paid/g._n*100):0)+"%";br.appendChild(bi);b.appendChild(br);
       var gr=el("div","grid2");gr.style.marginTop="14px";
-      gr.appendChild(sc("Monthly amount",money(g.amount)));gr.appendChild(sc("Members",String(g._n)));
-      gr.appendChild(sc("Pot per round",money(g._pot)));gr.appendChild(sc("Paid so far",g._paid+" of "+g._n));b.appendChild(gr);
+      gr.appendChild(sc("Monthly amount",money(g.amount)));gr.appendChild(sc("Members",g._ml.length+" of "+g._n+" joined"));
+      gr.appendChild(sc("Pot per round",money(g._pot)));gr.appendChild(sc("Received so far",money(got),"from all members"));b.appendChild(gr);
 
-      if(g._cur){var pb=btn("Pay round "+g._cur.n+" ("+money(g.amount)+")","full",function(){showPay(g.id,g._cur.n)});pb.style.marginTop="14px";b.appendChild(pb)}
+      var pay=btn("Pay with M-Pesa (coming soon)","full");pay.disabled=true;pay.style.marginTop="14px";b.appendChild(pay);
+      b.appendChild(el("p","hint","Payments are confirmed by M-Pesa and recorded automatically."));
+
+      b.appendChild(sec("Who has paid this round"));
+      b.appendChild(roundBoard(g,M));
+
+      b.appendChild(sec("Payout schedule"));
+      var oc=el("div","card"),lk=el("div","rnd");lk.appendChild(el("span","badge","Locked"));lk.appendChild(el("div","t","Set when the group was created. Nobody can change it, including the group owner."));oc.appendChild(lk);
+      g._r.forEach(function(r){
+        var row=el("div","rnd"),mine=g._turn===r.n;row.appendChild(el("div","n"+(mine?" me":""),String(r.n)));
+        var t=el("div","t",recName(g,r.n-1));t.appendChild(el("small","",fmt(r.date)+" - "+money(g._pot)));row.appendChild(t);
+        if(r.date<M.t)row.appendChild(el("span","badge","Done"));oc.appendChild(row);
+      });
+      b.appendChild(oc);
+
+      b.appendChild(sec("Your contributions"));
+      var cc=el("div","card");
+      g._r.forEach(function(r){
+        var row=el("div","rnd");row.appendChild(el("div","n"+(g._turn===r.n?" me":""),String(r.n)));
+        var t=el("div","t",fmt(r.date));t.appendChild(el("small","",r.paid?"Paid - M-Pesa "+r.pay.code:r.status==="overdue"?"Due "+whenText(r.date,M.t):whenText(r.date,M.t)));row.appendChild(t);
+        row.appendChild(el("span","badge"+(r.paid?"":r.status==="overdue"?" bad":" warn"),r.paid?"Paid":r.status==="overdue"?"Late":"Not paid yet"));
+        cc.appendChild(row);
+      });
+      b.appendChild(cc);
 
       b.appendChild(sec("Invite members"));
       var ic=el("div","card");ic.style.textAlign="center";
       var ip=el("p","muted","Share this code with your members");ip.style.marginBottom="8px";ic.appendChild(ip);
       ic.appendChild(el("div","code",g.code||"------"));
       var rw=el("div","row");rw.style.marginTop="12px";
-      var cp=btn("Copy code","alt sm");cp.addEventListener("click",function(){copyText(g.code||"",function(){cp.textContent="Copied";setTimeout(function(){cp.textContent="Copy code"},1800)})});rw.appendChild(cp);var cl=btn("Copy link","alt sm");cl.addEventListener("click",function(){copyText(inviteLink(g),function(){cl.textContent="Copied";setTimeout(function(){cl.textContent="Copy link"},1800)})});rw.appendChild(cl);
+      var cp=btn("Copy code","alt sm");cp.addEventListener("click",function(){copyText(g.code||"",function(){cp.textContent="Copied";setTimeout(function(){cp.textContent="Copy code"},1800)})});rw.appendChild(cp);
+      var cl=btn("Copy link","alt sm");cl.addEventListener("click",function(){copyText(inviteLink(g),function(){cl.textContent="Copied";setTimeout(function(){cl.textContent="Copy link"},1800)})});rw.appendChild(cl);
       var wa=el("a","btn sm","Share on WhatsApp");wa.href="https://wa.me/?text="+encodeURIComponent('Join my Ayuuto savings group "'+g.name+'" ('+money(g.amount)+' per month).\nTap to join: '+inviteLink(g)+'\nInvite code: '+g.code);wa.target="_blank";wa.rel="noopener";rw.appendChild(wa);
       ic.appendChild(rw);b.appendChild(ic);
 
-      b.appendChild(sec("Your payout turn"));
-      var tc=el("div","card"),tp=el("p","muted","Which month do you receive the pot?");tp.style.marginBottom="10px";tc.appendChild(tp);
-      var tb=el("div","input"),ts=el("select");ts.setAttribute("aria-label","Your payout turn");
-      var o0=el("option","","Choose your turn");o0.value="";ts.appendChild(o0);
-      g._r.forEach(function(r){var o=el("option","","Round "+r.n+" - "+fmt(r.date));o.value=String(r.n);if(+g.myTurn===r.n)o.selected=true;ts.appendChild(o)});
-      tb.appendChild(ts);tc.appendChild(tb);
-      var te=el("p","error");te.setAttribute("role","alert");tc.appendChild(te);
-      var sv=btn("Save turn","sm");sv.style.marginTop="10px";
-      sv.addEventListener("click",function(){
-        if(!ts.value){tb.classList.add("bad");te.textContent="Choose your payout turn.";return}
-        var all=read(K.groups,[]);all.forEach(function(x){if(x.id===g.id)x.myTurn=+ts.value});write(K.groups,all);toast("Turn saved");renderAll();showGroup(g.id);
-      });
-      ts.addEventListener("change",function(){tb.classList.remove("bad");te.textContent=""});
-      tc.appendChild(sv);b.appendChild(tc);
-
-      b.appendChild(sec("Contributions"));
-      var cc=el("div","card");
-      g._r.forEach(function(r){
-        var row=el("div","rnd");row.appendChild(el("div","n"+(+g.myTurn===r.n?" me":""),String(r.n)));
-        var t=el("div","t",fmt(r.date));t.appendChild(el("small","",r.paid?"Paid - M-Pesa "+r.pay.code:r.status==="overdue"?"Due "+whenText(r.date,M.t):whenText(r.date,M.t)));row.appendChild(t);
-        if(r.paid)row.appendChild(el("span","badge","Paid"));
-        else if(r.status==="overdue"||r.status==="next"){var pbn=btn(r.status==="overdue"?"Pay late":"Pay","sm");pbn.addEventListener("click",function(){showPay(g.id,r.n)});row.appendChild(pbn)}
-        else row.appendChild(el("span","badge warn","Upcoming"));
-        cc.appendChild(row);
-      });
-      b.appendChild(cc);
-
-      b.appendChild(sec("Members"));
-      var mc=el("div","card"),m1=el("div","rnd");m1.appendChild(el("div","n",initials()));
-      var mt=el("div","t",(me().name||"You")+(admin?" (you, admin)":" (you)"));mt.appendChild(el("small","",g._cur?"Round "+g._cur.n+": "+(g._cur.status==="overdue"?"overdue":"pending"):"All rounds paid"));m1.appendChild(mt);
-      m1.appendChild(el("span","badge"+(g._cur&&g._cur.status==="overdue"?" bad":g._cur?" warn":""),g._cur?(g._cur.status==="overdue"?"Late":"Pending"):"Paid"));mc.appendChild(m1);
-      if(g._n>1){var m2=el("div","rnd");m2.appendChild(el("div","n","+"));var m2t=el("div","t",(g._n-1)+(g._n-1===1?" open slot":" open slots"));m2t.appendChild(el("small","","Members appear here when they join with the code"));m2.appendChild(m2t);mc.appendChild(m2)}
-      b.appendChild(mc);
-
-      b.appendChild(sec("Payout order"));
-      var oc=el("div","card");
-      g._r.forEach(function(r){
-        var row=el("div","rnd"),mine=+g.myTurn===r.n;row.appendChild(el("div","n"+(mine?" me":""),String(r.n)));
-        var t=el("div","t",mine?"You":"Open slot");t.appendChild(el("small","",fmt(r.date)+" - "+money(g._pot)));row.appendChild(t);
-        if(r.date<M.t)row.appendChild(el("span","badge","Done"));oc.appendChild(row);
-      });
-      b.appendChild(oc);
-
       b.appendChild(sec("Group rules"));
       var rc=el("div","card"),sp=String(g.start||"").split("-");
-      [["Contribution",money(g.amount)+" per member each month"],["Due date","Day "+(+sp[2]||"-")+" of every month"],["Rounds",g._n+" (one per month)"],["Pot",money(g._pot)+" paid to one member each round"],["First contribution",sp.length===3?fmt(new Date(+sp[0],+sp[1]-1,+sp[2])):"-"]].forEach(function(x){
+      [["Contribution",money(g.amount)+" per member each month"],["Due date","Day "+(+sp[2]||"-")+" of every month"],["Rounds",g._n+" (one per month)"],["Pot",money(g._pot)+" paid to one member each round"],["Payout order","Order of joining, locked"],["First contribution",sp.length===3?fmt(new Date(+sp[0],+sp[1]-1,+sp[2])):"-"]].forEach(function(x){
         var r=el("div","set"),l=el("div");l.appendChild(el("b","",x[0]));l.appendChild(el("small","",x[1]));r.appendChild(l);rc.appendChild(r);
       });
       b.appendChild(rc);
@@ -695,15 +701,18 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
       if(admin)an.appendChild(ap);b.appendChild(an);
 
       b.appendChild(sec(admin?"Admin tools":"Group options"));
-      var ad=el("div","card"),del=btn(admin?"Delete this group":"Leave group","alt full");del.style.color="var(--err)";ad.appendChild(del);
-      var cf=el("div","confirm");cf.hidden=true;cf.appendChild(el("div","",(admin?"Delete \"":"Leave \"")+g.name+"\" and remove its payments from this browser? This cannot be undone."));
-      var cr=el("div","row"),yes=btn("Yes, delete","danger sm"),no=btn("Cancel","alt sm",function(){cf.hidden=true;del.focus()});cr.appendChild(yes);cr.appendChild(no);cf.appendChild(cr);ad.appendChild(cf);
-      del.addEventListener("click",function(){cf.hidden=false;yes.focus()});
-      yes.addEventListener("click",function(){
-        write(K.groups,read(K.groups,[]).filter(function(x){return x.id!==g.id}));
-        write(K.pays,read(K.pays,[]).filter(function(p){return p.groupId!==g.id}));
-        closeSheet();toast(admin?"Group deleted":"You left the group");renderAll();
-      });
+      var ad=el("div","card");
+      if(gotPay){ad.appendChild(el("p","muted","This group has recorded payments, so it can no longer be deleted. The ledger and the payout schedule stay as they are."))}
+      else{
+        var del=btn(admin?"Delete this group":"Leave group","alt full");del.style.color="var(--err)";ad.appendChild(del);
+        var cf=el("div","confirm");cf.hidden=true;cf.appendChild(el("div","",(admin?"Delete \"":"Leave \"")+g.name+"\"? This cannot be undone."));
+        var cr=el("div","row"),yes=btn("Yes, delete","danger sm"),no=btn("Cancel","alt sm",function(){cf.hidden=true;del.focus()});cr.appendChild(yes);cr.appendChild(no);cf.appendChild(cr);ad.appendChild(cf);
+        del.addEventListener("click",function(){cf.hidden=false;yes.focus()});
+        yes.addEventListener("click",function(){
+          write(K.groups,read(K.groups,[]).filter(function(x){return x.id!==g.id}));
+          closeSheet();toast(admin?"Group deleted":"You left the group");renderAll();
+        });
+      }
       b.appendChild(ad);
     });
   }
@@ -711,9 +720,8 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
   /* ---------- render ---------- */
   function renderAll(){
     var M=model();
-    $("hello").textContent="Hi, "+firstName();
+    $("hello").textContent=firstName()?"Hi, "+firstName():"Welcome";
     $("today").textContent=new Date().toLocaleDateString("en-KE",{weekday:"long",day:"numeric",month:"long"});
-    $("avatarBtn").textContent=initials();
     var n=pendingCount(M),d=$("bellDot");d.hidden=n===0;d.textContent=n>9?"9+":String(n);
     renderHome(M);renderGroups(M);renderPot(M);renderProfile();
   }
