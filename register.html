@@ -36,13 +36,6 @@ a{color:var(--leaf);font-weight:700}
 .sheet{flex:1;background:var(--paper);border-radius:22px 22px 0 0;margin-top:-30px;position:relative}
 .panel{max-width:480px;margin:0 auto;padding:20px 18px calc(28px + env(safe-area-inset-bottom))}
 
-/* progress as three coins */
-.progress{display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:.82rem;color:var(--muted);font-weight:500}
-.progress b{width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--line);transition:background .25s,border-color .25s}
-.progress b.on{background:var(--gold);border-color:var(--gold)}
-.progress b.done{background:var(--leaf);border-color:var(--leaf)}
-.progress span{margin-left:6px}
-
 .step{display:none}
 .step.show{display:block;animation:in .3s ease-out}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -50,6 +43,7 @@ h2{font-family:var(--head);font-weight:800;font-size:1.2rem;color:var(--forest);
 .sub{margin:4px 0 16px;color:var(--muted);font-size:.92rem}
 
 label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px;color:var(--forest)}
+label .req{color:var(--err);margin-left:2px}
 .field{margin-bottom:12px}
 .input{display:flex;align-items:center;background:#fff;border:2px solid var(--line);border-radius:12px;transition:border-color .15s,box-shadow .15s;overflow:hidden}
 .input:focus-within{border-color:var(--leaf);box-shadow:0 0 0 4px rgba(31,122,83,.15)}
@@ -60,19 +54,11 @@ label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px;color:var(
 .hint{margin-top:5px;font-size:.8rem;color:var(--muted)}
 .error{margin-top:4px;font-size:.84rem;color:var(--err);font-weight:500;min-height:0}
 
-.check{display:flex;gap:12px;align-items:flex-start;font-size:.85rem;color:var(--muted);margin:14px 0 16px}
-.check input{width:20px;height:20px;flex:none;accent-color:var(--forest);margin-top:1px}
-
 .btn{width:100%;min-height:48px;border:0;border-radius:999px;background:var(--forest);color:#fff;font:inherit;font-weight:700;font-size:.98rem;
   cursor:pointer;transition:background .15s,transform .1s}
 .btn:hover{background:var(--leaf)}
 .btn:active{transform:scale(.985)}
 .btn[disabled]{opacity:.55;cursor:default}
-.link{background:none;border:0;font:inherit;font-weight:700;color:var(--leaf);cursor:pointer;text-decoration:underline;padding:10px 4px}
-.link[disabled]{color:var(--muted);text-decoration:none;cursor:default}
-
-/* OTP coins: the memorable bit */
-  font:700 1.1rem var(--head);color:var(--forest);outline:0;transition:background .15s,border-color .15s,transform .15s;padding:0;min-width:0}
 
 /* success */
 .done-wrap{text-align:center;padding-top:8px}
@@ -83,7 +69,6 @@ label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px;color:var(
 .done-wrap .sub{margin-bottom:26px}
 
 .foot{margin-top:16px;text-align:center;color:var(--muted);font-size:.88rem}
-.fine{margin-top:18px;text-align:center;color:var(--muted);font-size:.82rem}
 
 @media(min-width:700px){
   .sheet{border-radius:28px;margin:-44px auto 40px;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)}
@@ -92,7 +77,6 @@ label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px;color:var(
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .eye{border:0;background:none;font:inherit;font-weight:700;font-size:.85rem;color:var(--leaf);padding:0 14px;height:46px;cursor:pointer}
-.hint{margin-top:5px;font-size:.8rem;color:var(--muted)}
 .check{display:flex;gap:12px;align-items:flex-start;font-size:.85rem;color:var(--muted);margin:14px 0 8px}
 .check input{width:20px;height:20px;flex:none;accent-color:var(--forest);margin-top:1px}
 </style>
@@ -112,29 +96,29 @@ label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px;color:var(
   <div class="panel">
     <section class="step show" id="s1">
       <h2>Tell us who you are</h2>
-      <p class="sub">Group members will see your name.</p>
+      <p class="sub">Group members will see your name. All fields are required.</p>
       <div class="field">
-        <label for="name">Your name</label>
-        <div class="input"><input id="name" type="text" autocomplete="name" placeholder="e.g. Amina Hassan" maxlength="60"></div>
+        <label for="name">Your name<span class="req" aria-hidden="true">*</span></label>
+        <div class="input" id="nameBox"><input id="name" type="text" autocomplete="name" placeholder="e.g. Amina Hassan" maxlength="60" required aria-required="true"></div>
         <p class="error" id="nameErr" role="alert"></p>
       </div>
       <div class="field">
-        <label for="phone">M-Pesa phone number</label>
+        <label for="phone">M-Pesa phone number<span class="req" aria-hidden="true">*</span></label>
         <div class="input" id="phoneBox">
           <span class="pre">+254</span>
-          <input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="712 345 678" maxlength="13">
+          <input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="712 345 678" maxlength="13" required aria-required="true">
         </div>
         <p class="error" id="phoneErr" role="alert"></p>
       </div>
       <div class="field">
-        <label for="pw">Password</label>
+        <label for="pw">Password<span class="req" aria-hidden="true">*</span></label>
         <div class="input" id="pwBox">
-          <input id="pw" type="password" autocomplete="new-password" placeholder="Make a password">
+          <input id="pw" type="password" autocomplete="new-password" placeholder="Make a password" required aria-required="true" minlength="8">
           <button class="eye" id="eye" type="button" aria-label="Show or hide password">Show</button>
         </div>
         <p class="hint">At least 8 characters.</p><p class="error" id="pwErr" role="alert"></p>
       </div>
-      <label class="check"><input type="checkbox" id="agree"><span>I agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</span></label>
+      <label class="check"><input type="checkbox" id="agree" required aria-required="true"><span>I agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</span></label>
       <p class="error" id="agreeErr" role="alert"></p>
       <button class="btn" id="go" type="button">Create account</button>
       <p class="foot">Already have an account? <a href="login.html">Log in</a></p>
@@ -152,34 +136,62 @@ label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px;color:var(
 </main>
 <script>
 (function(){
-  /* DEMO = true: works with no backend (any valid details are accepted).
-     When the backend is ready, set DEMO = false. */
-  var DEMO = true, API = "/api/auth/register";
+  /* DEMO = true: works with no backend. Accounts are remembered in this browser only,
+     so the same phone number cannot register twice here.
+     When the backend is ready, set DEMO = false. The server must also reject duplicates
+     (UNIQUE index on phone, return HTTP 409 with {"message":"..."}). */
+  var DEMO = true, API = "/api/auth/register", STORE = "ayuuto_registered_phones";
 
   var $ = function(id){return document.getElementById(id)};
   function clean(v){var d=v.replace(/\D/g,"");if(d.indexOf("254")===0)d=d.slice(3);else if(d.charAt(0)==="0")d=d.slice(1);return d}
   function pretty(d){return d.replace(/(\d{3})(\d{3})(\d{0,3})/,function(m,a,b,c){return (a+" "+b+" "+c).trim()})}
   function post(url,body){return fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
-    .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.message||"Something went wrong");return j})})}
+    .then(function(r){return r.json().then(function(j){if(!r.ok){var e=new Error(j.message||"Something went wrong");e.status=r.status;throw e}return j})})}
+
+  function getPhones(){try{return JSON.parse(localStorage.getItem(STORE)||"[]")}catch(e){return []}}
+  function savePhone(p){try{var a=getPhones();if(a.indexOf(p)<0){a.push(p);localStorage.setItem(STORE,JSON.stringify(a))}}catch(e){}}
+  function dupMsg(){
+    $("phoneBox").classList.add("bad");
+    $("phoneErr").innerHTML='This phone number is already registered. <a href="login.html">Log in instead</a>.';
+  }
+
   $("phone").addEventListener("input",function(){this.value=pretty(clean(this.value).slice(0,9));$("phoneBox").classList.remove("bad");$("phoneErr").textContent=""});
   $("eye").addEventListener("click",function(){var p=$("pw"),show=p.type==="password";p.type=show?"text":"password";this.textContent=show?"Hide":"Show"});
   $("pw").addEventListener("input",function(){$("pwBox").classList.remove("bad");$("pwErr").textContent=""});
-  ["phone","pw"].forEach(function(id){$(id).addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()})});
-  $("name").addEventListener("input",function(){$("nameErr").textContent=""});
+  ["name","phone","pw"].forEach(function(id){$(id).addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()})});
+  $("name").addEventListener("input",function(){$("nameBox").classList.remove("bad");$("nameErr").textContent=""});
+  $("agree").addEventListener("change",function(){$("agreeErr").textContent=""});
+
   $("go").addEventListener("click",function(){
-    var name=$("name").value.trim(), d=clean($("phone").value), pw=$("pw").value, ok=true;
-    $("agreeErr").textContent="";
-    if(name.length<2){$("nameErr").textContent="Enter your name so group members know who you are.";ok=false}
-    if(!/^[17]\d{8}$/.test(d)){$("phoneBox").classList.add("bad");$("phoneErr").textContent="Enter a valid Kenyan number, like 0712 345 678.";ok=false}
-    if(pw.length<8){$("pwBox").classList.add("bad");$("pwErr").textContent="Use at least 8 characters.";ok=false}
-    if(ok&&!$("agree").checked){$("agreeErr").textContent="Tick the box to accept the Terms and Privacy Policy.";ok=false}
-    if(!ok)return;
+    var name=$("name").value.trim().replace(/\s+/g," "), d=clean($("phone").value), pw=$("pw").value, ok=true;
+    $("agreeErr").textContent="";$("nameErr").textContent="";$("phoneErr").textContent="";$("pwErr").textContent="";
+    ["nameBox","phoneBox","pwBox"].forEach(function(id){$(id).classList.remove("bad")});
+
+    if(!name){$("nameBox").classList.add("bad");$("nameErr").textContent="Your name is required.";ok=false}
+    else if(name.length<2){$("nameBox").classList.add("bad");$("nameErr").textContent="Enter your name so group members know who you are.";ok=false}
+
+    if(!d){$("phoneBox").classList.add("bad");$("phoneErr").textContent="Your phone number is required.";ok=false}
+    else if(!/^[17]\d{8}$/.test(d)){$("phoneBox").classList.add("bad");$("phoneErr").textContent="Enter a valid Kenyan number, like 0712 345 678.";ok=false}
+    else if(DEMO&&getPhones().indexOf("254"+d)>-1){dupMsg();ok=false}
+
+    if(!pw){$("pwBox").classList.add("bad");$("pwErr").textContent="A password is required.";ok=false}
+    else if(pw.length<8){$("pwBox").classList.add("bad");$("pwErr").textContent="Use at least 8 characters.";ok=false}
+
+    if(!$("agree").checked){$("agreeErr").textContent="Tick the box to accept the Terms and Privacy Policy.";ok=false}
+    if(!ok){
+      var first=document.querySelector(".input.bad input");if(first)first.focus();
+      return;
+    }
+
     var btn=this;btn.disabled=true;btn.textContent="Creating...";
     (DEMO?Promise.resolve():post(API,{name:name,phone:"254"+d,password:pw})).then(function(){
+      if(DEMO)savePhone("254"+d);
       $("welcome").textContent="Welcome, "+name.split(" ")[0];
       $("s1").classList.remove("show");$("s3").classList.add("show");window.scrollTo({top:0,behavior:"smooth"});
-    }).catch(function(e){$("phoneErr").textContent=e.message;$("phoneBox").classList.add("bad")})
-      .then(function(){btn.disabled=false;btn.textContent="Create account"});
+    }).catch(function(e){
+      if(e.status===409){dupMsg()}
+      else{$("phoneErr").textContent=e.message;$("phoneBox").classList.add("bad")}
+    }).then(function(){btn.disabled=false;btn.textContent="Create account"});
   });
 })();
 </script>
