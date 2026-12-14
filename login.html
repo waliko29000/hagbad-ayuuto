@@ -123,6 +123,7 @@ label .req{color:var(--err);margin-left:2px}
   function pretty(d){return d.replace(/(\d{3})(\d{3})(\d{0,3})/,function(m,a,b,c){return (a+" "+b+" "+c).trim()})}
   function post(url,body){return fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
     .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.message||"Something went wrong");return j})})}
+  function setSession(phone){try{localStorage.setItem("ayuuto_session",phone)}catch(e){}}
   function getPhones(){try{return JSON.parse(localStorage.getItem(STORE)||"[]")}catch(e){return []}}
 
   $("phone").addEventListener("input",function(){this.value=pretty(clean(this.value).slice(0,9));$("phoneBox").classList.remove("bad");$("phoneErr").textContent=""});
@@ -152,6 +153,7 @@ label .req{color:var(--err);margin-left:2px}
 
     var btn=this;btn.disabled=true;btn.textContent="Checking...";
     (DEMO?Promise.resolve():post(API,{phone:"254"+d,password:pw})).then(function(){
+      setSession("254"+d);
       $("s1").classList.remove("show");$("s3").classList.add("show");
       setTimeout(function(){window.location.href=NEXT},1200);
     }).catch(function(e){$("pwBox").classList.add("bad");$("pwErr").textContent=e.message||"Wrong phone number or password."})
