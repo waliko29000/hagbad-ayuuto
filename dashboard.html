@@ -78,6 +78,11 @@ h3{font-family:var(--head);font-weight:800;font-size:1.02rem;color:var(--hc);lin
 .sc.hero{background:var(--forest);border-color:var(--forest)}
 .sc.hero span,.sc.hero small{color:#CFE6DA}.sc.hero b{color:#fff}
 
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.qa button{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:var(--hc);text-align:center;transition:background .15s}
+.qa button:hover{background:var(--mint)}
+.qa svg{width:26px;height:26px;stroke:var(--leaf)}
+@media(max-width:360px){.qa{grid-template-columns:repeat(2,1fr)}}
 .item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-left-width:5px;border-radius:14px;padding:12px 14px;margin-bottom:8px;width:100%;text-align:left}
 button.item{cursor:pointer}
 .item.bad{border-left-color:var(--err)}.item.warn{border-left-color:var(--gold)}.item.info,.item.ok{border-left-color:var(--leaf)}
@@ -173,6 +178,8 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
   #tab-home .grid2{grid-template-columns:repeat(4,1fr)}
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}
   .toast{bottom:30px}
+  .pane{max-width:760px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.top,.intro,.nav,.ov,.toast,.noprint{display:none!important}body{background:#fff;padding:0}.sheet{margin:0;border-radius:0}}
@@ -430,6 +437,13 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
     g.appendChild(sc("Active groups",String(M.active),M.gs.length+" in total"));
     c.appendChild(g);
 
+    c.appendChild(sec("Quick access"));
+    var q=el("div","qa");
+    [["Members",GROUPS_ICO,showMembers],["Pay",'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/>',showPay],["Ledger",'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',showLedger],["Statements",'<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',showStatements]].forEach(function(x){
+      var b=el("button","");b.type="button";b.appendChild(icon(x[1]));b.appendChild(document.createTextNode(x[0]));b.addEventListener("click",x[2]);q.appendChild(b);
+    });
+    c.appendChild(q);
+
     var cols=el("div","cols"),a=el("div"),b=el("div");cols.appendChild(a);cols.appendChild(b);c.appendChild(cols);
 
     a.appendChild(sec("Needs attention"));
@@ -628,6 +642,78 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
       }
       i.addEventListener("keydown",function(e){if(e.key==="Enter")go()});
       b.appendChild(btn("Join group","full",go));i.focus();
+    });
+  }
+
+  /* ---------- QUICK ACCESS SCREENS ---------- */
+  function scheduleCard(g,M){
+    var oc=el("div","card"),h=el("div","rnd"),t=el("h3","","Payout schedule");t.style.flex="1";h.appendChild(t);h.appendChild(el("span","badge","Locked"));oc.appendChild(h);
+    var nt=el("p","muted","Nobody can change this, including the group owner.");nt.style.marginBottom="4px";oc.appendChild(nt);
+    g._r.forEach(function(r){
+      var row=el("div","rnd"),mine=g._turn===r.n;row.appendChild(el("div","n"+(mine?" me":""),String(r.n)));
+      var x=el("div","t",recName(g,r.n-1));x.appendChild(el("small","",fmt(r.date)+" - "+money(g._pot)));row.appendChild(x);
+      if(r.date<M.t)row.appendChild(el("span","badge","Done"));oc.appendChild(row);
+    });
+    return oc;
+  }
+  function showMembers(){
+    var M=model();
+    openSheet("Members",function(b){
+      if(!M.gs.length){b.appendChild(emptyBox("No members yet","Create or join a group to see its members here.",null));return}
+      M.gs.forEach(function(g){var p=el("div","pair");p.appendChild(roundBoard(g,M));p.appendChild(scheduleCard(g,M));b.appendChild(p)});
+    });
+  }
+  function showPay(){
+    var M=model(),opts=[];
+    M.gs.forEach(function(g){g._r.forEach(function(r){if(r.status==="overdue"||r.status==="next")opts.push({g:g,r:r})})});
+    openSheet("Pay",function(b){
+      if(!M.gs.length){b.appendChild(emptyBox("No groups yet","Create or join a group first.",null));return}
+      if(!opts.length){b.appendChild(emptyBox("You are all paid up","Nothing is due right now.",null));return}
+      var f=el("div","field"),l=el("label","","What are you paying?");l.setAttribute("for","pyOpt");f.appendChild(l);
+      var bx=el("div","input"),s=el("select");s.id="pyOpt";
+      opts.forEach(function(x,i){var o=el("option","",x.g.name+" - round "+x.r.n+" ("+fmt(x.r.date)+")"+(x.r.status==="overdue"?" - late":""));o.value=String(i);s.appendChild(o)});
+      bx.appendChild(s);f.appendChild(bx);b.appendChild(f);
+      var card=el("div","card");b.appendChild(card);
+      var go=btn("","full"),st=el("p","hint");st.setAttribute("role","status");
+      function draw(){
+        var x=opts[+s.value];card.textContent="";
+        [["Member",(me().name||"You")+" (+254 "+pretty(clean(me().mpesa||phone))+")"],["Group",x.g.name],["Round",x.r.n+" of "+x.g._n+" - due "+fmt(x.r.date)],["Amount",money(x.g.amount)],["Pot goes to",recName(x.g,x.r.n-1)]].forEach(function(d){
+          var r=el("div","set"),t=el("div");t.appendChild(el("small","",d[0]));t.appendChild(el("b","",d[1]));r.appendChild(t);card.appendChild(r);
+        });
+        go.textContent="Pay "+money(x.g.amount)+" with M-Pesa";st.textContent="";
+      }
+      s.addEventListener("change",draw);
+      go.addEventListener("click",function(){st.textContent="Payment pending. M-Pesa is not connected yet, so nothing was recorded. Once it is, the payment appears in the ledger automatically."});
+      draw();b.appendChild(go);b.appendChild(st);
+    });
+  }
+  function showLedger(){
+    var M=model();
+    openSheet("Ledger",function(b){
+      var L=ledgerRows(M),tot=0;
+      if(!L.length){b.appendChild(emptyBox("No payments yet","Each payment appears here once M-Pesa confirms it: who paid, and whose pot it went into.",null));return}
+      L.forEach(function(x){tot+=Number(x.p.amount)||0;b.appendChild(ledgerItem(x))});
+      var p=el("p","muted","Total received: "+money(tot));p.style.marginTop="6px";b.appendChild(p);
+    });
+  }
+  function showStatements(){
+    var M=model();
+    openSheet("Statements",function(b){
+      var fb=el("div","input"),fs=el("select");fs.setAttribute("aria-label","Filter by group");fb.style.marginBottom="10px";
+      var o0=el("option","","All groups");o0.value="";fs.appendChild(o0);
+      M.gs.forEach(function(x){var o=el("option","",x.name);o.value=x.id;fs.appendChild(o)});
+      fb.appendChild(fs);b.appendChild(fb);
+      var lst=el("div");b.appendChild(lst);
+      var dl=btn("Download statement (CSV)","alt full",function(){downloadCsv(M,fs.value)});dl.style.marginTop="8px";
+      function draw(){
+        lst.textContent="";
+        var L=ledgerRows(M).filter(function(x){return !fs.value||x.p.groupId===fs.value}),tot=0;
+        dl.hidden=!L.length;
+        if(!L.length){lst.appendChild(el("p","muted","No payments received yet. Each payment appears here once M-Pesa confirms it."));return}
+        L.forEach(function(x){tot+=Number(x.p.amount)||0;lst.appendChild(ledgerItem(x))});
+        var p=el("p","muted","Total in this statement: "+money(tot));p.style.marginTop="4px";lst.appendChild(p);
+      }
+      fs.addEventListener("change",draw);draw();b.appendChild(dl);
     });
   }
 
