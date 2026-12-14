@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E3B2C">
+<title>Create your account | Ayuuto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#0E3B2C; --leaf:#1F7A53; --mint:#E3F3E9; --paper:#FBFDFB;
+  --gold:#F2B632; --ink:#10211A; --muted:#51655B; --line:#CFE3D6; --err:#B3261E;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--forest);line-height:1.5;font-size:15px;
+  display:flex;flex-direction:column;min-height:100dvh;-webkit-text-size-adjust:100%}
+a{color:var(--leaf);font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+/* top band (forest) */
+.top{padding:calc(12px + env(safe-area-inset-top)) 18px 0;max-width:480px;width:100%;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:var(--head);font-weight:800;font-size:1.1rem;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{width:22px;height:22px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 4px #fff}
+.top .back{color:#CFE6DA;font-weight:500;text-decoration:none;font-size:.9rem}
+.intro{max-width:480px;width:100%;margin:0 auto;padding:14px 18px 50px;color:#fff}
+.intro h1{font-family:var(--head);font-weight:800;font-size:clamp(1.4rem,5.5vw,1.8rem);line-height:1.12;letter-spacing:-.02em}
+.intro p{margin-top:6px;color:#CFE6DA;max-width:26em;font-size:.92rem}
+
+/* sheet (paper) */
+.sheet{flex:1;background:var(--paper);border-radius:22px 22px 0 0;margin-top:-30px;position:relative}
+.panel{max-width:480px;margin:0 auto;padding:20px 18px calc(28px + env(safe-area-inset-bottom))}
+
+/* progress as three coins */
+.progress{display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:.82rem;color:var(--muted);font-weight:500}
+.progress b{width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--line);transition:background .25s,border-color .25s}
+.progress b.on{background:var(--gold);border-color:var(--gold)}
+.progress b.done{background:var(--leaf);border-color:var(--leaf)}
+.progress span{margin-left:6px}
+
+.step{display:none}
+.step.show{display:block;animation:in .3s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-family:var(--head);font-weight:800;font-size:1.2rem;color:var(--forest);line-height:1.2;letter-spacing:-.01em}
+.sub{margin:4px 0 16px;color:var(--muted);font-size:.92rem}
+
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px;color:var(--forest)}
+.field{margin-bottom:12px}
+.input{display:flex;align-items:center;background:#fff;border:2px solid var(--line);border-radius:12px;transition:border-color .15s,box-shadow .15s;overflow:hidden}
+.input:focus-within{border-color:var(--leaf);box-shadow:0 0 0 4px rgba(31,122,83,.15)}
+.input.bad{border-color:var(--err)}
+.input .pre{padding:0 12px;height:46px;display:flex;align-items:center;background:var(--mint);font-weight:700;color:var(--forest);border-right:2px solid var(--line)}
+.input input{flex:1;min-width:0;border:0;outline:0;background:transparent;height:46px;padding:0 12px;font:inherit;font-size:1rem;color:var(--ink)}
+.input input::placeholder{color:#93A79C}
+.hint{margin-top:5px;font-size:.8rem;color:var(--muted)}
+.error{margin-top:4px;font-size:.84rem;color:var(--err);font-weight:500;min-height:0}
+
+.check{display:flex;gap:12px;align-items:flex-start;font-size:.85rem;color:var(--muted);margin:14px 0 16px}
+.check input{width:20px;height:20px;flex:none;accent-color:var(--forest);margin-top:1px}
+
+.btn{width:100%;min-height:48px;border:0;border-radius:999px;background:var(--forest);color:#fff;font:inherit;font-weight:700;font-size:.98rem;
+  cursor:pointer;transition:background .15s,transform .1s}
+.btn:hover{background:var(--leaf)}
+.btn:active{transform:scale(.985)}
+.btn[disabled]{opacity:.55;cursor:default}
+.link{background:none;border:0;font:inherit;font-weight:700;color:var(--leaf);cursor:pointer;text-decoration:underline;padding:10px 4px}
+.link[disabled]{color:var(--muted);text-decoration:none;cursor:default}
+
+/* OTP coins: the memorable bit */
+.otp{display:flex;gap:8px;justify-content:space-between;margin:6px 0 10px}
+.otp input{width:100%;max-width:44px;aspect-ratio:1;border-radius:50%;border:2px solid var(--line);background:#fff;text-align:center;
+  font:700 1.1rem var(--head);color:var(--forest);outline:0;transition:background .15s,border-color .15s,transform .15s;padding:0;min-width:0}
+.otp input:focus{border-color:var(--leaf);box-shadow:0 0 0 4px rgba(31,122,83,.15)}
+.otp input.full{background:var(--gold);border-color:var(--gold)}
+.otp.bad input{border-color:var(--err);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.row{display:flex;justify-content:space-between;align-items:center;margin:2px 0 14px;font-size:.88rem;color:var(--muted)}
+
+/* success */
+.done-wrap{text-align:center;padding-top:8px}
+.big{width:68px;height:68px;margin:0 auto 14px;border-radius:50%;background:var(--leaf);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 7px var(--mint);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.big svg{width:32px;height:32px}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.done-wrap .sub{margin-bottom:26px}
+
+.foot{margin-top:16px;text-align:center;color:var(--muted);font-size:.88rem}
+.fine{margin-top:18px;text-align:center;color:var(--muted);font-size:.82rem}
+
+@media(min-width:700px){
+  .sheet{border-radius:28px;margin:-44px auto 40px;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  .panel{padding-bottom:36px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="brand" href="index.html"><i></i>Ayuuto</a>
+  <a class="back" href="index.html">Back</a>
+</div>
+<div class="intro">
+  <h1>Start your savings circle.</h1>
+  <p>Create your account with your phone number. It takes about a minute.</p>
+</div>
+
+<main class="sheet">
+  <div class="panel">
+
+    <div class="progress" aria-hidden="true"><b class="on" id="p1"></b><b id="p2"></b><b id="p3"></b><span id="plabel">Your details</span></div>
+
+    <!-- Step 1: details -->
+    <section class="step show" id="s1">
+      <h2>Tell us who you are</h2>
+      <p class="sub">Group members will see this name.</p>
+
+      <div class="field">
+        <label for="name">Your name</label>
+        <div class="input"><input id="name" type="text" autocomplete="name" placeholder="e.g. Amina Hassan" maxlength="60"></div>
+        <p class="error" id="nameErr" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="phone">M-Pesa phone number</label>
+        <div class="input" id="phoneBox">
+          <span class="pre">+254</span>
+          <input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="712 345 678" maxlength="13">
+        </div>
+        <p class="hint">Use the number you pay with on M-Pesa.</p>
+        <p class="error" id="phoneErr" role="alert"></p>
+      </div>
+
+      <label class="check"><input type="checkbox" id="agree"><span>I agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</span></label>
+
+      <button class="btn" id="sendBtn" type="button">Send my code</button>
+      <p class="foot">Already have an account? <a href="login.html">Log in</a></p>
+    </section>
+
+    <!-- Step 2: OTP -->
+    <section class="step" id="s2">
+      <h2>Enter your code</h2>
+      <p class="sub">We sent a 6-digit code by SMS to <strong id="sentTo"></strong>.</p>
+
+      <div class="otp" id="otp" role="group" aria-label="6-digit code"></div>
+      <p class="error" id="otpErr" role="alert"></p>
+
+      <div class="row">
+        <button class="link" id="changeBtn" type="button">Change number</button>
+        <button class="link" id="resendBtn" type="button" disabled>Resend in 30s</button>
+      </div>
+
+      <button class="btn" id="verifyBtn" type="button" disabled>Confirm and continue</button>
+      <p class="fine" id="demoNote"></p>
+    </section>
+
+    <!-- Step 3: done -->
+    <section class="step" id="s3">
+      <div class="done-wrap">
+        <div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2 id="welcome">You are in</h2>
+        <p class="sub">Your account is ready. Next, create your first group and set the monthly amount.</p>
+        <a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff" href="create-group.html">Create a group</a>
+        <p class="foot"><a href="dashboard.html">Go to my dashboard</a></p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+(function(){
+  /* ---- Settings ----
+     DEMO = true works with no backend: the code is always 123456.
+     When your backend is ready, set DEMO = false and fill in the two endpoints. */
+  var DEMO = true, DEMO_CODE = "123456", RESEND_SECS = 30;
+  var API_SEND = "/api/auth/send-otp", API_VERIFY = "/api/auth/verify-otp";
+
+  var $ = function(id){return document.getElementById(id)};
+  var steps = ["s1","s2","s3"], labels = ["Your details","Verify phone","Done"];
+  var phone = "", timer = null;
+
+  function go(n){
+    steps.forEach(function(s,i){ $(s).classList.toggle("show", i===n); });
+    ["p1","p2","p3"].forEach(function(p,i){ $(p).className = i<n ? "done" : (i===n ? "on" : ""); });
+    $("plabel").textContent = labels[n];
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  /* phone: accepts 0712..., 712..., +254712... and returns 254XXXXXXXXX */
+  function clean(v){
+    var d = v.replace(/\D/g,"");
+    if(d.indexOf("254")===0) d = d.slice(3);
+    else if(d.charAt(0)==="0") d = d.slice(1);
+    return d;
+  }
+  function validPhone(d){ return /^[17]\d{8}$/.test(d); }
+  function pretty(d){ return d.replace(/(\d{3})(\d{3})(\d{0,3})/,function(m,a,b,c){return (a+" "+b+" "+c).trim()}); }
+
+  $("phone").addEventListener("input",function(){
+    var d = clean(this.value).slice(0,9);
+    this.value = pretty(d);
+    $("phoneBox").classList.remove("bad"); $("phoneErr").textContent="";
+  });
+  $("name").addEventListener("input",function(){ $("nameErr").textContent=""; });
+
+  /* build 6 OTP coins */
+  var coins = [];
+  for(var i=0;i<6;i++){
+    var c = document.createElement("input");
+    c.type="text"; c.inputMode="numeric"; c.maxLength=1; c.setAttribute("aria-label","Digit "+(i+1));
+    if(i===0) c.autocomplete="one-time-code";
+    $("otp").appendChild(c); coins.push(c);
+  }
+  function code(){ return coins.map(function(c){return c.value}).join(""); }
+  function refresh(){
+    coins.forEach(function(c){ c.classList.toggle("full", !!c.value); });
+    $("verifyBtn").disabled = code().length!==6;
+    $("otp").classList.remove("bad"); $("otpErr").textContent="";
+  }
+  coins.forEach(function(c,i){
+    c.addEventListener("input",function(){
+      c.value = c.value.replace(/\D/g,"").slice(-1);
+      if(c.value && i<5) coins[i+1].focus();
+      refresh();
+      if(code().length===6) $("verifyBtn").focus();
+    });
+    c.addEventListener("keydown",function(e){
+      if(e.key==="Backspace" && !c.value && i>0){ coins[i-1].focus(); coins[i-1].value=""; refresh(); }
+      if(e.key==="ArrowLeft" && i>0) coins[i-1].focus();
+      if(e.key==="ArrowRight" && i<5) coins[i+1].focus();
+    });
+    c.addEventListener("paste",function(e){
+      var t=(e.clipboardData||window.clipboardData).getData("text").replace(/\D/g,"").slice(0,6);
+      if(!t) return; e.preventDefault();
+      t.split("").forEach(function(ch,k){ coins[k].value=ch; });
+      coins[Math.min(t.length,5)].focus(); refresh();
+    });
+  });
+
+  function startTimer(){
+    var s = RESEND_SECS, b = $("resendBtn"); b.disabled = true;
+    clearInterval(timer);
+    (function tick(){
+      b.textContent = s>0 ? "Resend in "+s+"s" : "Resend code";
+      if(s<=0){ b.disabled=false; clearInterval(timer); }
+      s--;
+    })();
+    timer = setInterval(function(){
+      var b2=$("resendBtn");
+      b2.textContent = s>0 ? "Resend in "+s+"s" : "Resend code";
+      if(s<=0){ b2.disabled=false; clearInterval(timer); }
+      s--;
+    },1000);
+  }
+
+  function post(url, body){
+    return fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.message||"Something went wrong"); return j; }); });
+  }
+
+  function sendCode(){
+    if(DEMO) return Promise.resolve();
+    return post(API_SEND,{phone:"254"+phone, name:$("name").value.trim()});
+  }
+
+  $("sendBtn").addEventListener("click",function(){
+    var name = $("name").value.trim(), d = clean($("phone").value), ok = true;
+    if(name.length<2){ $("nameErr").textContent="Enter your name so group members know who you are."; ok=false; }
+    if(!validPhone(d)){ $("phoneBox").classList.add("bad"); $("phoneErr").textContent="Enter a valid Kenyan number, like 0712 345 678."; ok=false; }
+    else if(!$("agree").checked && ok){ $("phoneErr").textContent="Tick the box to accept the Terms and Privacy Policy."; ok=false; }
+    if(!ok) return;
+    phone = d;
+    var btn=this; btn.disabled=true; btn.textContent="Sending...";
+    sendCode().then(function(){
+      $("sentTo").textContent = "+254 "+pretty(phone);
+      if(DEMO) $("demoNote").textContent = "Demo mode: use code "+DEMO_CODE+".";
+      coins.forEach(function(c){c.value=""}); refresh();
+      go(1); startTimer(); setTimeout(function(){coins[0].focus()},350);
+    }).catch(function(e){ $("phoneErr").textContent=e.message; })
+      .then(function(){ btn.disabled=false; btn.textContent="Send my code"; });
+  });
+
+  $("changeBtn").addEventListener("click",function(){ clearInterval(timer); go(0); });
+  $("resendBtn").addEventListener("click",function(){
+    sendCode().then(function(){ coins.forEach(function(c){c.value=""}); refresh(); coins[0].focus(); startTimer(); })
+      .catch(function(e){ $("otpErr").textContent=e.message; });
+  });
+
+  $("verifyBtn").addEventListener("click",function(){
+    var btn=this; btn.disabled=true; btn.textContent="Checking...";
+    var p = DEMO
+      ? new Promise(function(res,rej){ setTimeout(function(){ code()===DEMO_CODE ? res({}) : rej(new Error("That code is not right. Check the SMS and try again.")); },500); })
+      : post(API_VERIFY,{phone:"254"+phone, code:code(), name:$("name").value.trim()});
+    p.then(function(){
+      $("welcome").textContent = "Welcome, "+$("name").value.trim().split(" ")[0];
+      clearInterval(timer); go(2);
+    }).catch(function(e){
+      $("otp").classList.add("bad"); $("otpErr").textContent=e.message;
+      coins[0].focus(); btn.disabled=false;
+    }).then(function(){ btn.textContent="Confirm and continue"; });
+  });
+
+  /* Enter key moves forward */
+  ["name","phone"].forEach(function(id){ $(id).addEventListener("keydown",function(e){ if(e.key==="Enter") $("sendBtn").click(); }); });
+})();
+</script>
+</body>
+</html>
