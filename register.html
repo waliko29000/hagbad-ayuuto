@@ -113,10 +113,10 @@ label .req{color:var(--err);margin-left:2px}
       <div class="field">
         <label for="pw">Password<span class="req" aria-hidden="true">*</span></label>
         <div class="input" id="pwBox">
-          <input id="pw" type="password" autocomplete="new-password" placeholder="Make a password" required aria-required="true" minlength="8">
+          <input id="pw" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" placeholder="4 digits" required aria-required="true" minlength="4" maxlength="4">
           <button class="eye" id="eye" type="button" aria-label="Show or hide password">Show</button>
         </div>
-        <p class="hint">At least 8 characters.</p><p class="error" id="pwErr" role="alert"></p>
+        <p class="hint">Exactly 4 digits.</p><p class="error" id="pwErr" role="alert"></p>
       </div>
       <label class="check"><input type="checkbox" id="agree" required aria-required="true"><span>I agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</span></label>
       <p class="error" id="agreeErr" role="alert"></p>
@@ -165,7 +165,7 @@ label .req{color:var(--err);margin-left:2px}
 
   $("phone").addEventListener("input",function(){this.value=pretty(clean(this.value).slice(0,9));$("phoneBox").classList.remove("bad");$("phoneErr").textContent=""});
   $("eye").addEventListener("click",function(){var p=$("pw"),show=p.type==="password";p.type=show?"text":"password";this.textContent=show?"Hide":"Show"});
-  $("pw").addEventListener("input",function(){$("pwBox").classList.remove("bad");$("pwErr").textContent=""});
+  $("pw").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,4);$("pwBox").classList.remove("bad");$("pwErr").textContent=""});
   ["name","phone","pw"].forEach(function(id){$(id).addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()})});
   $("name").addEventListener("input",function(){$("nameBox").classList.remove("bad");$("nameErr").textContent=""});
   $("agree").addEventListener("change",function(){$("agreeErr").textContent=""});
@@ -183,7 +183,7 @@ label .req{color:var(--err);margin-left:2px}
     else if(DEMO&&getPhones().indexOf("254"+d)>-1){dupMsg();ok=false}
 
     if(!pw){$("pwBox").classList.add("bad");$("pwErr").textContent="A password is required.";ok=false}
-    else if(pw.length<8){$("pwBox").classList.add("bad");$("pwErr").textContent="Use at least 8 characters.";ok=false}
+    else if(!/^\d{4}$/.test(pw)){$("pwBox").classList.add("bad");$("pwErr").textContent="Use exactly 4 digits.";ok=false}
 
     if(!$("agree").checked){$("agreeErr").textContent="Tick the box to accept the Terms and Privacy Policy.";ok=false}
     if(!ok){
