@@ -150,10 +150,10 @@ label .req{color:var(--err);margin-left:2px}
 
   function getPhones(){try{return JSON.parse(localStorage.getItem(STORE)||"[]")}catch(e){return []}}
   function savePhone(p){try{var a=getPhones();if(a.indexOf(p)<0){a.push(p);localStorage.setItem(STORE,JSON.stringify(a))}}catch(e){}}
-  function saveUser(phone,name){
+  function saveUser(phone,name,pw){
     try{
       var u=JSON.parse(localStorage.getItem("ayuuto_users")||"{}");
-      u[phone]={name:name,mpesa:phone,created:new Date().toISOString()};
+      u[phone]={name:name,mpesa:phone,pw:pw,created:new Date().toISOString()};
       localStorage.setItem("ayuuto_users",JSON.stringify(u));
       localStorage.setItem("ayuuto_session",phone);
     }catch(e){}
@@ -193,7 +193,7 @@ label .req{color:var(--err);margin-left:2px}
 
     var btn=this;btn.disabled=true;btn.textContent="Creating...";
     (DEMO?Promise.resolve():post(API,{name:name,phone:"254"+d,password:pw})).then(function(){
-      if(DEMO){savePhone("254"+d);saveUser("254"+d,name)}
+      if(DEMO){savePhone("254"+d);saveUser("254"+d,name,pw)}
       $("welcome").textContent="Welcome, "+name.split(" ")[0];
       $("s1").classList.remove("show");$("s3").classList.add("show");window.scrollTo({top:0,behavior:"smooth"});
     }).catch(function(e){
