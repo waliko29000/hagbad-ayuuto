@@ -92,7 +92,7 @@ label .req{color:var(--err);margin-left:2px}
       <div class="field">
         <label for="pw">Password<span class="req" aria-hidden="true">*</span></label>
         <div class="input" id="pwBox">
-          <input id="pw" type="password" autocomplete="current-password" placeholder="Your password" required aria-required="true">
+          <input id="pw" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" placeholder="Your password" maxlength="4" required aria-required="true">
           <button class="eye" id="eye" type="button" aria-label="Show or hide password">Show</button>
         </div>
         <p class="error" id="pwErr" role="alert"></p>
@@ -128,7 +128,7 @@ label .req{color:var(--err);margin-left:2px}
 
   $("phone").addEventListener("input",function(){this.value=pretty(clean(this.value).slice(0,9));$("phoneBox").classList.remove("bad");$("phoneErr").textContent=""});
   $("eye").addEventListener("click",function(){var p=$("pw"),show=p.type==="password";p.type=show?"text":"password";this.textContent=show?"Hide":"Show"});
-  $("pw").addEventListener("input",function(){$("pwBox").classList.remove("bad");$("pwErr").textContent=""});
+  $("pw").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,4);$("pwBox").classList.remove("bad");$("pwErr").textContent=""});
   ["phone","pw"].forEach(function(id){$(id).addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()})});
 
   $("go").addEventListener("click",function(){
