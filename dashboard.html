@@ -293,7 +293,11 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
   /* ---------- recording payments (admin only, by hand) ---------- */
   function markPaid(g,round,ph){
     var ps=read(K.pays,[]);
-    if(ps.some(function(p){return p.groupId===g.id&&p.round===round&&(p.by||phone)===ph}))return;
+    /* A member can only be recorded once per round: alert and stop, never save a duplicate. */
+    if(ps.some(function(p){return p.groupId===g.id&&p.round===round&&(p.by||phone)===ph})){
+      alert("Already recorded: this member has already been marked as paid for round "+round+". A payment can only be recorded once per round.");
+      return;
+    }
     ps.push({id:"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),groupId:g.id,round:round,amount:Number(g.amount)||0,date:new Date().toISOString(),by:ph,recordedBy:phone});
     write(K.pays,ps);toast("Marked as paid");renderAll();
   }
@@ -306,8 +310,9 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
   function model(){
     var gs=read(K.groups,[]).filter(Boolean), ps=read(K.pays,[]), t=todayD(), paid={};
     ps.forEach(function(p){if((p.by||phone)===phone)paid[p.groupId+"|"+p.round]=p});
-    var M={t:t,gs:gs,ps:ps,total:0,pending:0,active:0,attention:[],upcoming:[],nextPay:null,myPay:null,nextDue:null,roundIn:0,roundOf:0};
-    ps.forEach(function(p){M.total+=Number(p.amount)||0});
+    var M={t:t,gs:gs,ps:ps,total:0,mine:0,mineN:0,pending:0,active:0,attention:[],upcoming:[],nextPay:null,myPay:null,nextDue:null,roundIn:0,roundOf:0};
+    /* total = every member's payments (Home). mine = only the signed-in person's payments (My money). */
+    ps.forEach(function(p){var a=Number(p.amount)||0;M.total+=a;if((p.by||phone)===phone){M.mine+=a;M.mineN++}});
     if(!me().name)M.attention.push({kind:"info",tab:"profile",text:"Add your name",sub:"",amt:""});
     gs.forEach(function(g){
       var p=String(g.start||"").split("-"), n=+g.members||0, rs=[], amt=Number(g.amount)||0;
@@ -357,6 +362,8 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
       return {p:p,g:g,payer:by===phone?"You":(m?m.name:"Member"),pot:g?recName(g,p.round-1):"-"};
     }).sort(function(a,b){return String(b.p.date).localeCompare(String(a.p.date))});
   }
+  /* True when a ledger row is a payment made by the signed-in person. */
+  function isMine(x){return (x.p.by||phone)===phone}
 
   /* ---------- ui helpers ---------- */
   var toastT;
@@ -492,12 +499,12 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
     M.gs.slice().sort(byNewest).forEach(function(g){c.appendChild(groupCard(g))});
   }
 
-  /* ---------- MY POT ---------- */
+  /* ---------- MY MONEY (only the signed-in person's own payments) ---------- */
   function renderPot(M){
     var c=$("tab-pot");c.textContent="";
     var h=el("div","sec");h.appendChild(el("h2","","My money"));c.appendChild(h);
     var g=el("div","grid2");
-    g.appendChild(sc("Total recorded",money(M.total),M.ps.length+(M.ps.length===1?" payment":" payments")+" from all members","hero"));
+    g.appendChild(sc("Total recorded",money(M.mine),M.mineN+(M.mineN===1?" payment":" payments")+" from you","hero"));
     g.appendChild(sc("You still owe",money(M.pending),"overdue and next due"));
     g.appendChild(sc("Your payout",M.myPay?money(M.myPay.amount):"-",M.myPay?fmt(M.myPay.date):"Not scheduled yet"));
     g.appendChild(sc("Groups",String(M.gs.length),M.active+" active"));
@@ -519,23 +526,23 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
     var lst=el("div");c.appendChild(lst);
     function draw(){
       lst.textContent="";
-      var L=ledgerRows(M).filter(function(x){return !fs.value||x.p.groupId===fs.value}),tot=0;
+      var L=ledgerRows(M).filter(function(x){return isMine(x)&&(!fs.value||x.p.groupId===fs.value)}),tot=0;
       if(!L.length){lst.appendChild(el("p","muted","No payments yet."));return}
       L.forEach(function(x){tot+=Number(x.p.amount)||0;lst.appendChild(ledgerItem(x))});
       var tp=el("p","muted","Total in this statement: "+money(tot));tp.style.margin="4px 0 8px";lst.appendChild(tp);
     }
     fs.addEventListener("change",draw);draw();
-    if(M.ps.length){
+    if(M.mineN){
       var tr=el("div","row noprint");tr.style.marginTop="6px";
-      tr.appendChild(btn("Download statement (CSV)","alt",function(){downloadCsv(M,fs.value)}));
+      tr.appendChild(btn("Download statement (CSV)","alt",function(){downloadCsv(M,fs.value,true)}));
       tr.appendChild(btn("Print","alt",function(){window.print()}));
       c.appendChild(tr);
     }
   }
   function csvCell(v){v=String(v==null?"":v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
-  function downloadCsv(M,gid){
+  function downloadCsv(M,gid,mineOnly){
     var rows=[["Date","Paid by","Group","Round","Amount (KES)","Paid into"]];
-    ledgerRows(M).filter(function(x){return !gid||x.p.groupId===gid}).forEach(function(x){
+    ledgerRows(M).filter(function(x){return (!gid||x.p.groupId===gid)&&(!mineOnly||isMine(x))}).forEach(function(x){
       rows.push([x.p.date?String(x.p.date).slice(0,10):"",x.payer,x.g?x.g.name:"",x.p.round,x.p.amount,x.pot]);
     });
     var csv=rows.map(function(r){return r.map(csvCell).join(",")}).join("\r\n");
