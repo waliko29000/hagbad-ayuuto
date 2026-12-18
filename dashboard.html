@@ -265,6 +265,18 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
   function icon(p){var s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("fill","none");s.setAttribute("stroke-width","2");s.setAttribute("stroke-linecap","round");s.setAttribute("stroke-linejoin","round");s.innerHTML=p;return s}
   var GROUPS_ICO='<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.4.2 4 2 4 4.8"/>';
 
+  /* ---------- remove existing duplicate payments ----------
+     Keeps the first (oldest) payment for each member + group + round and drops the repeats.
+     Runs on every load; it does nothing when there are no duplicates. */
+  (function(){
+    var ps=read(K.pays,[]),seen={},oldest=ps.slice().sort(function(a,b){return String(a.date).localeCompare(String(b.date))});
+    var keep=oldest.filter(function(p){
+      var key=p.groupId+"|"+p.round+"|"+(p.by||phone);
+      if(seen[key])return false;seen[key]=1;return true;
+    });
+    if(keep.length!==ps.length)write(K.pays,keep);
+  })();
+
   /* ---------- user ---------- */
   var users = read(K.users,{});
   if(!users[phone]){users[phone]={name:"",mpesa:phone};write(K.users,users)}
