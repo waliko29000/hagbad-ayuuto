@@ -234,8 +234,9 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
 (function(){
   "use strict";
   /* No backend yet: everything is saved in this browser (localStorage).
-     PAYMENTS: the app never records a payment by hand. When the M-Pesa callback exists, it must add
-     entries to "ayuuto_payments" shaped {id, groupId, round, amount, code (M-Pesa receipt), date (ISO), by (payer phone)}.
+     TRACKING ONLY: Ayuuto never handles money. Members pay outside the app (M-Pesa or cash) and the
+     group admin marks them as paid. Payments are saved in "ayuuto_payments" as
+     {id, groupId, round, amount, date (ISO), by (member phone), recordedBy (admin phone)}.
      MEMBERS: when members join, add them to the group's "memberList" as {phone, name, joined (ISO)} in join order.
      The payout order is the join order, fixed once the group is created. */
   var SUPPORT_PHONE = "";
@@ -287,6 +288,19 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
   function potText(n){return n==="You"?"your payout":n==="Open slot"?"an unassigned payout":n+"'s payout"}
   function recText(g,k){var n=recName(g,k);return n==="You"?"You receive":n==="Open slot"?"Open slot":n+" receives"}
   function paidBy(M,g,n,ph){return M.ps.some(function(p){return p.groupId===g.id&&p.round===n&&(p.by||phone)===ph})}
+  function isAdmin(g){return g.role!=="member"}
+
+  /* ---------- recording payments (admin only, by hand) ---------- */
+  function markPaid(g,round,ph){
+    var ps=read(K.pays,[]);
+    if(ps.some(function(p){return p.groupId===g.id&&p.round===round&&(p.by||phone)===ph}))return;
+    ps.push({id:"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),groupId:g.id,round:round,amount:Number(g.amount)||0,date:new Date().toISOString(),by:ph,recordedBy:phone});
+    write(K.pays,ps);toast("Marked as paid");renderAll();
+  }
+  function unmarkPaid(g,round,ph){
+    write(K.pays,read(K.pays,[]).filter(function(p){return !(p.groupId===g.id&&p.round===round&&(p.by||phone)===ph)}));
+    toast("Payment removed");renderAll();
+  }
 
   /* ---------- model ---------- */
   function model(){
@@ -336,7 +350,7 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
   }
   function pendingCount(M){return M.attention.filter(function(a){return a.kind!=="info"}).length}
 
-  /* Every payment ever received, newest first. Entries are never edited or removed here. */
+  /* Every payment recorded, newest first. */
   function ledgerRows(M){
     return M.ps.map(function(p){
       var g=M.gs.filter(function(x){return x.id===p.groupId})[0],by=p.by||phone,m=g?g._ml.filter(function(y){return y.phone===by})[0]:null;
@@ -377,7 +391,7 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
   function openAtt(a){return function(){if(a.tab)switchTab(a.tab);else if(a.g)showGroup(a.g.id)}}
   function ledgerItem(x){
     var d=new Date(x.p.date);
-    return itemRow({kind:"ok",text:x.payer+" paid "+(x.g?x.g.name:"a group")+", round "+x.p.round,sub:(isNaN(d)?"":fmt(d)+" - ")+"Paid into "+potText(x.pot)+" - M-Pesa "+x.p.code,amt:money(x.p.amount)});
+    return itemRow({kind:"ok",text:x.payer+" paid "+(x.g?x.g.name:"a group")+", round "+x.p.round,sub:(isNaN(d)?"":fmt(d)+" - ")+"Paid into "+potText(x.pot),amt:money(x.p.amount)});
   }
   function groupCard(g){
     var c=el("button","gcard");c.type="button";
@@ -394,9 +408,10 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
   }
   function byNewest(a,b){return String(b.created||"").localeCompare(String(a.created||""))}
 
-  /* Who has paid this round: every member, their join date and a paid / not paid status. */
-  function roundBoard(g,M){
-    var r=g._now,card=el("div","card");
+  /* Who has paid this round: every member, their join date and a paid / not paid status.
+     The group admin gets a Mark paid / Undo button on each row. refresh() redraws the open sheet. */
+  function roundBoard(g,M,refresh){
+    var r=g._now,card=el("div","card"),admin=isAdmin(g);
     card.appendChild(el("h3","",g.name||"Untitled group"));
     if(!r){card.appendChild(el("p","muted","No schedule yet."));return card}
     var paidN=g._ml.filter(function(m){return paidBy(M,g,r.n,m.phone)}).length;
@@ -408,6 +423,12 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
       row.appendChild(el("div","n"+(m.phone===phone?" me":""),ini(m.name)));
       var t=el("div","t",who(m));t.appendChild(el("small","","Joined "+fmtISO(m.joined)));row.appendChild(t);
       row.appendChild(el("span","badge"+(ok?"":late?" bad":" warn"),ok?"Paid":late?"Late":"Due"));
+      if(admin&&refresh){
+        row.appendChild(btn(ok?"Undo":"Mark paid",ok?"alt sm":"sm",function(){
+          if(ok)unmarkPaid(g,r.n,m.phone);else markPaid(g,r.n,m.phone);
+          refresh();
+        }));
+      }
       card.appendChild(row);
     });
     var open=g._n-g._ml.length;
@@ -432,7 +453,7 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
   function renderHome(M){
     var c=$("tab-home");c.textContent="";
     var g=el("div","grid2");
-    g.appendChild(sc("Total received",money(M.total),"across all members","hero"));
+    g.appendChild(sc("Total recorded",money(M.total),"across all members","hero"));
     g.appendChild(sc("Next payout",M.nextPay?M.nextPay.who:"-",M.nextPay?fmt(M.nextPay.date):"None scheduled"));
     g.appendChild(sc("Next contribution",M.nextDue?money(M.nextDue.g.amount):"-",M.nextDue?fmt(M.nextDue.r.date):"Nothing due"));
     g.appendChild(sc("Active groups",String(M.active),M.gs.length+" in total"));
@@ -440,7 +461,7 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
 
     c.appendChild(sec("Quick access"));
     var q=el("div","qa");
-    [["Members",GROUPS_ICO,showMembers],["Pay",'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/>',showPay],["Ledger",'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',showLedger],["Statements",'<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',showStatements]].forEach(function(x){
+    [["Members",GROUPS_ICO,showMembers],["Record",'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/>',showRecord],["Ledger",'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',showLedger],["Statements",'<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',showStatements]].forEach(function(x){
       var b=el("button","");b.type="button";b.appendChild(icon(x[1]));b.appendChild(document.createTextNode(x[0]));b.addEventListener("click",x[2]);q.appendChild(b);
     });
     c.appendChild(q);
@@ -476,7 +497,7 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
     var c=$("tab-pot");c.textContent="";
     var h=el("div","sec");h.appendChild(el("h2","","My money"));c.appendChild(h);
     var g=el("div","grid2");
-    g.appendChild(sc("Total received",money(M.total),M.ps.length+(M.ps.length===1?" payment":" payments")+" from all members","hero"));
+    g.appendChild(sc("Total recorded",money(M.total),M.ps.length+(M.ps.length===1?" payment":" payments")+" from all members","hero"));
     g.appendChild(sc("You still owe",money(M.pending),"overdue and next due"));
     g.appendChild(sc("Your payout",M.myPay?money(M.myPay.amount):"-",M.myPay?fmt(M.myPay.date):"Not scheduled yet"));
     g.appendChild(sc("Groups",String(M.gs.length),M.active+" active"));
@@ -513,9 +534,9 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
   }
   function csvCell(v){v=String(v==null?"":v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
   function downloadCsv(M,gid){
-    var rows=[["Date","Paid by","Group","Round","Amount (KES)","M-Pesa receipt","Paid into"]];
+    var rows=[["Date","Paid by","Group","Round","Amount (KES)","Paid into"]];
     ledgerRows(M).filter(function(x){return !gid||x.p.groupId===gid}).forEach(function(x){
-      rows.push([x.p.date?String(x.p.date).slice(0,10):"",x.payer,x.g?x.g.name:"",x.p.round,x.p.amount,x.p.code,x.pot]);
+      rows.push([x.p.date?String(x.p.date).slice(0,10):"",x.payer,x.g?x.g.name:"",x.p.round,x.p.amount,x.pot]);
     });
     var csv=rows.map(function(r){return r.map(csvCell).join(",")}).join("\r\n");
     try{
@@ -601,7 +622,8 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
   function showHelp(){
     openSheet("Help and support",function(b){
       [["How does an Ayuuto group work?","Every member pays the same amount each month. Each month one member receives everyone's payments added together, until everyone has had a turn."],
-       ["How do I pay my contribution?","Pay through M-Pesa. M-Pesa confirms the payment to Ayuuto automatically and it appears in the ledger. Nobody can mark a payment as paid by hand."],
+       ["Does Ayuuto handle the money?","No. Ayuuto only keeps the records. Members pay each other outside the app, for example by M-Pesa or cash."],
+       ["How is my contribution recorded?","After you pay, the group admin marks you as paid. It then shows in the ledger and on your statement."],
        ["When do I receive my money?","The payout order and dates are set when the group is created. They are locked: no member and no group owner can change them."],
        ["How do I see who has paid?","Open Members from Home to see every member, their join date, and whether they have paid this round. Late payments are marked automatically."],
        ["How do I invite members?","Open a group, then share the invite code or use the WhatsApp button."],
@@ -647,40 +669,54 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
     var M=model();
     openSheet("Members",function(b){
       if(!M.gs.length){b.appendChild(emptyBox("No members yet","Create or join a group to see its members here.",null));return}
-      M.gs.forEach(function(g){var p=el("div","pair");p.appendChild(roundBoard(g,M));p.appendChild(scheduleCard(g,M));b.appendChild(p)});
+      M.gs.forEach(function(g){var p=el("div","pair");p.appendChild(roundBoard(g,M,showMembers));p.appendChild(scheduleCard(g,M));b.appendChild(p)});
     });
   }
-  function showPay(){
-    var M=model(),opts=[];
-    M.gs.forEach(function(g){g._r.forEach(function(r){if(r.status==="overdue"||r.status==="next")opts.push({g:g,r:r})})});
-    openSheet("Pay",function(b){
-      if(!M.gs.length){b.appendChild(emptyBox("No groups yet","Create or join a group first.",null));return}
-      if(!opts.length){b.appendChild(emptyBox("You are all paid up","Nothing is due right now.",null));return}
-      var f=el("div","field"),l=el("label","","What are you paying?");l.setAttribute("for","pyOpt");f.appendChild(l);
-      var bx=el("div","input"),s=el("select");s.id="pyOpt";
-      opts.forEach(function(x,i){var o=el("option","",x.g.name+" - round "+x.r.n+" ("+fmt(x.r.date)+")"+(x.r.status==="overdue"?" - late":""));o.value=String(i);s.appendChild(o)});
-      bx.appendChild(s);f.appendChild(bx);b.appendChild(f);
-      var card=el("div","card");b.appendChild(card);
-      var go=btn("","full"),st=el("p","hint");st.setAttribute("role","status");
-      function draw(){
-        var x=opts[+s.value];card.textContent="";
-        [["Member",(me().name||"You")+" (+254 "+pretty(clean(me().mpesa||phone))+")"],["Group",x.g.name],["Round",x.r.n+" of "+x.g._n+" - due "+fmt(x.r.date)],["Amount",money(x.g.amount)],["Paid out to",recName(x.g,x.r.n-1)]].forEach(function(d){
-          var r=el("div","set"),t=el("div");t.appendChild(el("small","",d[0]));t.appendChild(el("b","",d[1]));r.appendChild(t);card.appendChild(r);
-        });
-        go.textContent="Pay "+money(x.g.amount)+" with M-Pesa";st.textContent="";
+
+  /* Record a payment by hand (group admins only). */
+  function showRecord(){
+    var M=model(),ag=M.gs.filter(isAdmin);
+    openSheet("Record payment",function(b){
+      if(!M.gs.length){b.appendChild(emptyBox("No groups yet","Create a group first.",null));return}
+      if(!ag.length){b.appendChild(emptyBox("Admins only","Only the group admin can record payments.",null));return}
+      var p=el("p","muted","Use this after a member has paid you outside the app.");p.style.marginBottom="14px";b.appendChild(p);
+      function field(id,label){
+        var f=el("div","field"),l=el("label","",label);l.setAttribute("for",id);f.appendChild(l);
+        var bx=el("div","input"),s=el("select");s.id=id;bx.appendChild(s);f.appendChild(bx);b.appendChild(f);return s;
       }
-      s.addEventListener("change",draw);
-      go.addEventListener("click",function(){st.textContent="Pending. M-Pesa is not connected yet, so nothing was recorded."});
-      draw();b.appendChild(go);b.appendChild(st);
+      var sg=field("rcG","Group"),sm=field("rcM","Member"),sr=field("rcR","Round");
+      var go=btn("Mark as paid","full"),st=el("p","hint");st.setAttribute("role","status");
+      ag.forEach(function(g,i){var o=el("option","",g.name||"Untitled group");o.value=String(i);sg.appendChild(o)});
+      function fillRounds(){
+        sr.textContent="";
+        var g=ag[+sg.value],m=g._ml[+sm.value];
+        if(m)g._r.forEach(function(r){
+          if(!paidBy(M,g,r.n,m.phone)){var o=el("option","","Round "+r.n+" - due "+fmt(r.date)+(r.date<M.t?" - late":""));o.value=String(r.n);sr.appendChild(o)}
+        });
+        go.disabled=!sr.options.length;
+        st.textContent=sr.options.length?"Amount: "+money(g.amount):"Nothing left to record for this member.";
+      }
+      function fillMembers(){
+        sm.textContent="";
+        ag[+sg.value]._ml.forEach(function(m,i){var o=el("option","",who(m));o.value=String(i);sm.appendChild(o)});
+        fillRounds();
+      }
+      sg.addEventListener("change",fillMembers);sm.addEventListener("change",fillRounds);
+      go.addEventListener("click",function(){
+        var g=ag[+sg.value],m=g._ml[+sm.value];
+        if(!m||!sr.value)return;
+        markPaid(g,+sr.value,m.phone);showRecord();
+      });
+      fillMembers();b.appendChild(go);b.appendChild(st);
     });
   }
   function showLedger(){
     var M=model();
     openSheet("Ledger",function(b){
       var L=ledgerRows(M),tot=0;
-      if(!L.length){b.appendChild(emptyBox("No payments yet","Payments appear here after M-Pesa confirms them.",null));return}
+      if(!L.length){b.appendChild(emptyBox("No payments yet","Payments appear here once the group admin marks them as paid.",null));return}
       L.forEach(function(x){tot+=Number(x.p.amount)||0;b.appendChild(ledgerItem(x))});
-      var p=el("p","muted","Total received: "+money(tot));p.style.marginTop="6px";b.appendChild(p);
+      var p=el("p","muted","Total recorded: "+money(tot));p.style.marginTop="6px";b.appendChild(p);
     });
   }
   function showStatements(){
@@ -709,19 +745,17 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
     var M=model(),g=M.gs.filter(function(x){return x.id===id})[0];
     if(!g){closeSheet();return}
     openSheet(g.name||"Group",function(b){
-      var admin=g.role!=="member",gotPay=M.ps.some(function(p){return p.groupId===g.id}),got=0;
+      var admin=isAdmin(g),gotPay=M.ps.some(function(p){return p.groupId===g.id}),got=0;
       M.ps.forEach(function(p){if(p.groupId===g.id)got+=Number(p.amount)||0});
       b.appendChild(el("span","badge"+(g._cur&&g._cur.status==="overdue"?" bad":""),g._done?"Completed":g._cur?"Round "+g._cur.n+" of "+g._n+(g._cur.status==="overdue"?" - overdue":""):"Round 1 of "+g._n));
       var br=el("div","bar"),bi=el("i");bi.style.width=(g._n?Math.round(g._paid/g._n*100):0)+"%";br.appendChild(bi);b.appendChild(br);
       var gr=el("div","grid2");gr.style.marginTop="14px";
       gr.appendChild(sc("You pay",money(g.amount),"each month"));gr.appendChild(sc("Members",g._ml.length+" of "+g._n+" joined"));
-      gr.appendChild(sc("One member receives",money(g._pot),"each month"));gr.appendChild(sc("Received so far",money(got),"from all members"));b.appendChild(gr);
-
-      var pay=btn("Pay with M-Pesa (coming soon)","full");pay.disabled=true;pay.style.marginTop="14px";b.appendChild(pay);
-      b.appendChild(el("p","hint","Recorded automatically by M-Pesa."));
+      gr.appendChild(sc("One member receives",money(g._pot),"each month"));gr.appendChild(sc("Recorded so far",money(got),"from all members"));b.appendChild(gr);
 
       b.appendChild(sec("Who has paid this round"));
-      b.appendChild(roundBoard(g,M));
+      if(admin){var ah=el("p","hint","Tap Mark paid after you have confirmed a member's payment.");ah.style.margin="0 0 8px";b.appendChild(ah)}
+      b.appendChild(roundBoard(g,M,function(){showGroup(g.id)}));
 
       b.appendChild(sec("Payout schedule"));
       var oc=el("div","card"),lk=el("div","rnd");lk.appendChild(el("span","badge","Locked"));lk.appendChild(el("div","t","Set when the group was created. Nobody can change it, including the group owner."));oc.appendChild(lk);
@@ -736,7 +770,7 @@ details p{margin-top:8px;color:var(--muted);font-size:.9rem}
       var cc=el("div","card");
       g._r.forEach(function(r){
         var row=el("div","rnd");row.appendChild(el("div","n"+(g._turn===r.n?" me":""),String(r.n)));
-        var t=el("div","t",fmt(r.date));t.appendChild(el("small","",r.paid?"Paid - M-Pesa "+r.pay.code:r.status==="overdue"?"Due "+whenText(r.date,M.t):whenText(r.date,M.t)));row.appendChild(t);
+        var t=el("div","t",fmt(r.date));t.appendChild(el("small","",r.paid?"Paid":r.status==="overdue"?"Due "+whenText(r.date,M.t):whenText(r.date,M.t)));row.appendChild(t);
         row.appendChild(el("span","badge"+(r.paid?"":r.status==="overdue"?" bad":" warn"),r.paid?"Paid":r.status==="overdue"?"Late":"Due"));
         cc.appendChild(row);
       });
